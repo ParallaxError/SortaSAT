@@ -1,0 +1,189 @@
+//------------------------------
+//- dynamic_bitset.cpp
+//------------------------------
+
+#include "dynamic_bitset.h"
+#include <stdexcept>
+#include <bitset>
+#include <cmath>
+#include <string>
+#include <cstring>
+#include <algorithm>
+
+// TODO: Destructors
+
+namespace sat_solver 
+{
+    DynamicBitset::DynamicBitset(size_t numBits) 
+    {
+        n = numBits;
+        // Allocate n / 64 uint64_ts to encode the bitset
+        arraySize = (numBits + 63) >> 6; // >> 6 equivalent to division by 64
+        bits = new uint64_t[arraySize](); // Brackets on new zeroes memory... interesting
+    }
+
+    // Random bitset constructor
+    DynamicBitset::DynamicBitset(size_t numBits, std::random_device& rd) 
+    {
+        n = numBits;
+        arraySize = (numBits + 63) >> 6;
+        bits = new uint64_t[arraySize]; 
+
+        // https://stackoverflow.com/questions/21096015/how-to-generate-64-bit-random-numbers
+        // https://en.cppreference.com/w/cpp/numeric/random/mersenne_twister_engine
+        std::mt19937_64 e2(rd());
+        std::uniform_int_distribution<long long int> dist(std::llround(std::pow(2,61)), std::llround(std::pow(2,62)));
+
+        for (unsigned char i = 0; i < arraySize; i++)
+        {
+            bits[i] = dist(e2);
+        }
+    }
+
+    // From string constructor
+    DynamicBitset::DynamicBitset(std::string bitString)
+    {
+        n = bitString.size();
+        arraySize = (n + 63) >> 6;
+        bits = new uint64_t[arraySize]();
+
+        // Iterate over string and set bits
+        for (size_t i = 0; i < n; i++)
+        {
+            if (bitString[i] == '0') reset(i);
+            else if (bitString[i] == '1') set(i);
+            else throw std::invalid_argument("Character not in {0, 1} present in bit string");
+        }
+    }
+
+    DynamicBitset::DynamicBitset(const DynamicBitset& bitSet)
+    {
+        n = bitSet.n;
+        arraySize = bitSet.arraySize;
+
+        // Just need to copy over bits
+        bits = new uint64_t[arraySize]; 
+        std::memcpy(bits, bitSet.bits, sizeof(uint64_t) * arraySize);
+    }
+
+    // Returns the bit at pos, so implement by finding container uint64 and masking
+    bool DynamicBitset::test(size_t pos)
+    {
+        // TODO: Currently checks for memory safety: Can potentially remove if I'm sure of proposition length
+        if (pos >= n) throw std::out_of_range("Bit index out of range");
+
+        uint64_t container = bits[pos >> 6];
+        uint64_t mask = 1 << (pos % 64); // Speed of this operation is relying on CISC... Hopefully mod operation exists otherwise I'd be better off rotating
+        return container & mask;
+    }
+
+    // Returns the disjunction of all the bits in the set
+    bool DynamicBitset::any()
+    {
+        // arraySize between 0-256 so can use unsigned char for iteration
+        for (unsigned char i = 0; i < arraySize; i++)
+        {
+            if (bits[i]) return true; 
+        }
+        return false;
+    }
+
+    size_t DynamicBitset::size()
+    {
+        return n;
+    }
+
+    // Set bit at pos to true
+    void DynamicBitset::set(size_t pos)
+    {
+        // TODO: Currently checks for memory safety: Can potentially remove if I'm sure of proposition length
+        if (pos >= n) throw std::out_of_range("Bit index out of range");
+
+        uint64_t* p_container = bits + (pos >> 6);
+        uint64_t mask = 1 << (pos % 64);
+        *p_container |= mask; // A | 1 = 1, A | 0 = A. Therefore bitwise or works for setting
+    }
+
+    // Set bit at pos to false
+    void DynamicBitset::reset(size_t pos)
+    {
+        // TODO: Currently checks for memory safety: Can potentially remove if I'm sure of proposition length
+        if (pos >= n) throw std::out_of_range("Bit index out of range");
+
+        uint64_t* p_container = bits + (pos >> 6);
+        uint64_t mask = 1 << (pos % 64);
+        *p_container &= ~mask; // A & 1 = A, A & 0 = 0. Therefore invert the mask and bitwise and to reset
+    }
+
+    // Toggle bit at pos
+    void DynamicBitset::flip(size_t pos)
+    {
+        // TODO: Currently checks for memory safety: Can potentially remove if I'm sure of proposition length
+        if (pos >= n) throw std::out_of_range("Bit index out of range");
+
+        uint64_t* p_container = bits + (pos >> 6);
+        uint64_t mask = 1 << (pos % 64);
+        *p_container ^= mask; // 0 ^ 1 = 1, 1 ^ 1 = 0. Therefore A ^ 1 = ~A so bitwise xor
+    }
+
+    // Bitwise operations: All follow same form
+    DynamicBitset DynamicBitset::operator&=(const DynamicBitset& other) 
+    {
+        for (unsigned char i = 0; i < arraySize; i++)
+        {
+            bits[i] &= other.bits[i];
+        }
+        return *this;
+    }
+
+    DynamicBitset DynamicBitset::operator|=(const DynamicBitset& other) 
+    {
+        for (unsigned char i = 0; i < arraySize; i++)
+        {
+            bits[i] |= other.bits[i];
+        }
+        return *this;
+    }
+
+    DynamicBitset DynamicBitset::operator^=(const DynamicBitset& other) 
+    {
+        for (unsigned char i = 0; i < arraySize; i++)
+        {
+            bits[i] ^= other.bits[i];
+        }
+        return *this;
+    }
+
+    // Unary not: Just run unary not on the uint64s
+    DynamicBitset DynamicBitset::operator~() 
+    {
+        for (unsigned char i = 0; i < arraySize; i++)
+        {
+            bits[i] = ~bits[i];
+        }
+        return *this;
+    }
+
+    // Overriding printing: A bitset of 5 bits 0, 1, 0, 1, 0 should print "5'b01010"
+    std::ostream& operator<<(std::ostream &stream, DynamicBitset const &v)
+    {
+        stream << v.bits[0];//
+        stream << v.n << "'b";
+        // Using bitsets for fast uint64_t to binary string, print out the contents
+        // For the most significant chunk, we want to mask out the top unused bits. e.g. for bitset of 16, 64-16 go unused so don't display
+        std::string msb;
+        msb = std::bitset<64>(v.bits[0]).to_string().erase(0, 64 - (v.n % 64));
+        std::reverse(msb.begin(), msb.end());
+        // Remove the first 64 - n % 64 characters
+        stream << msb;
+
+        for (unsigned char i = 1; i < v.arraySize; i--) 
+        {
+            std::string bitString = std::bitset<64>(v.bits[i]).to_string();
+            std::reverse(bitString.begin(), bitString.end());
+            stream << std::bitset<64>(v.bits[i]);
+        }
+
+        return stream;
+    }
+}
