@@ -1,7 +1,8 @@
 #include <iostream>
 #include <string>
 #include "clause.h"
-#include "solvers/solver.h"
+#include "solvers/gsat.h"
+#include <windows.h>
 
 using namespace sat_solver;
 
@@ -25,9 +26,16 @@ int main() {
     std::cout << "Interpretation models clause? " << fooClause.satisfiedBy(fooInterp) << std::endl;
     */
 
-    Solver mySolver;
-    mySolver.constructClauseSet();
+    // For printing
+    SetConsoleOutputCP(CP_UTF8); 
+
+    GSAT mySolver(100, 100, 0.5, 1);
     mySolver.printClauseSet();
+    Solution result = mySolver.solve();
+
+    if (result == UNSATISFIABLE) std::cout << "Result: UNSATISFIABLE" << std::endl;
+    else if (result == SATISFIABLE) std::cout << "Result: SATISFIABLE" << std::endl;
+    else std::cout << "Result: UNKNOWN" << std::endl;
 
     return 0;
 }

@@ -21,11 +21,13 @@ namespace sat_solver
     public:
         DynamicBitset(size_t numBits);
         // Every bit in the set is randomly 0 or 1, uniform and independent random clause/interpretation
-        DynamicBitset(size_t numBits, std::random_device& rd);
+        DynamicBitset(size_t numBits, long long int seed);
         // Generate bitset from string with characters 0 and 1 in big endian order
         DynamicBitset(std::string bitString);
         // Copy constructor
         DynamicBitset(const DynamicBitset& bitSet);
+        // Destructor should just delete bits array
+        ~DynamicBitset();
 
         // Reading methods
         bool test(size_t pos);
@@ -38,10 +40,10 @@ namespace sat_solver
         void flip(size_t pos);
 
         // Operators
-        DynamicBitset operator&=(const DynamicBitset& other); 
-        DynamicBitset operator|=(const DynamicBitset& other); 
-        DynamicBitset operator^=(const DynamicBitset& other); 
-        DynamicBitset operator~();
+        DynamicBitset& operator&=(const DynamicBitset& other); 
+        DynamicBitset& operator|=(const DynamicBitset& other); 
+        DynamicBitset& operator^=(const DynamicBitset& other); 
+        DynamicBitset& operator~();
 
         // Override printing for debug reasons
         friend std::ostream& operator<<(std::ostream &stream, DynamicBitset const &v);

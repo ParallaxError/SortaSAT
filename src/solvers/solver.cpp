@@ -47,6 +47,22 @@ namespace sat_solver
 
         // Ensure we have read all clauses
         if (clauseCounter != numClauses) throw std::invalid_argument("Number of clauses defined in DIMACS problem does not match problem specification");
+
+        // Universal optimisation: Tautology elimination. If a clause is a tautology, just remove it from the clause set
+        unsigned int numNonTautologies = 0;
+        for (unsigned int i = 0; i < numClauses; i++) if (!clauseSet[i]->isTautology()) numNonTautologies++; // Should this be one line?? Its ok for now..
+
+        // Create a new array of non tautological clauses, populate it and delete the original and all tautologies
+        Clause** newClauseSet = new Clause*[numNonTautologies];
+        unsigned int counter = 0;
+        for (unsigned int i = 0; i < numClauses; i++)
+        {
+            if (clauseSet[i]->isTautology()) delete clauseSet[i];
+            else { newClauseSet[counter] = clauseSet[i]; counter++;}
+        }
+        numClauses = numNonTautologies;
+        delete[] clauseSet;
+        clauseSet = newClauseSet;
     }
 
     // For debugging reasons, just print each clause in the set and the number of clauses
@@ -57,5 +73,25 @@ namespace sat_solver
         {
             std::cout << *clauseSet[i] << std::endl;
         }
+    }
+
+    // Print interpretation in the same format as clauses (No newline)
+    void Solver::printInterpretation(DynamicBitset& interpretation)
+    {
+        // Iterate over variables, print with polarity
+        // No disjunction sign before first variable
+        bool first = true;
+        std::cout << "{";
+        for (size_t i = 0; i < interpretation.size(); i++)
+        {
+            if (!first) std::cout << ", ";
+            
+            std::cout << i + 1 << " ↦ ";
+            if (!interpretation.test(i)) std::cout << "⊥";
+            else std::cout << "⊤";
+
+            first = false;
+        }
+        std::cout << "}";
     }
 }

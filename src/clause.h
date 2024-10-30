@@ -20,7 +20,15 @@ namespace sat_solver
         Clause(size_t numVariables, std::string& clauseString);
 
         // Check if this clause is satisfied by a given interpretation
-        bool satisfiedBy(DynamicBitset interpretation);
+        bool satisfiedBy(DynamicBitset& interpretation);
+
+        // Used by solver for tautology elimination
+        bool isTautology();
+
+        // Used in algorithms such as GSAT and DPLL
+        void flip(size_t pos);
+        bool variableInClause(size_t pos);
+        bool polarityOf(size_t pos);
 
         // Override printing for debug reasons
         friend std::ostream& operator<<(std::ostream &stream, Clause &v);
@@ -28,6 +36,8 @@ namespace sat_solver
         // Implementation: Two bitsets representing polarity of variables in the clause, and which variables are present
         DynamicBitset polarities;
         DynamicBitset presentVariables;
+        // Because sometimes we get lucky. TODO: Maybe disclude these from the clause set?
+        bool tautological;
     };
 }
 

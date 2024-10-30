@@ -24,11 +24,15 @@ namespace sat_solver
     public:
         // Construct clause set from the standard input interpreted as a DIMACS problem
         void constructClauseSet();
+        // TODO: Destructor
+
         // The main goal: The SAT problem. Returns UNSATISFIABLE, SATISFIABLE, UNKNOWN... children can decide how they want to tackle this
-        Solution solve();
+        virtual Solution solve() = 0;
         // For utility, printing out the current state of the clause set
         void printClauseSet();
-    private:
+        // Print an interpretation in a more readable format
+        void printInterpretation(DynamicBitset& interpretation);
+    protected:
         size_t numClauses;
         size_t numVariables;
         Clause** clauseSet;

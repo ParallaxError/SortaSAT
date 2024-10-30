@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <bitset>
 #include <cmath>
+#include <climits>
 #include <string>
 #include <cstring>
 #include <algorithm>
@@ -23,7 +24,7 @@ namespace sat_solver
     }
 
     // Random bitset constructor
-    DynamicBitset::DynamicBitset(size_t numBits, std::random_device& rd) 
+    DynamicBitset::DynamicBitset(size_t numBits, long long int seed) 
     {
         n = numBits;
         arraySize = (numBits + 63) >> 6;
@@ -31,8 +32,8 @@ namespace sat_solver
 
         // https://stackoverflow.com/questions/21096015/how-to-generate-64-bit-random-numbers
         // https://en.cppreference.com/w/cpp/numeric/random/mersenne_twister_engine
-        std::mt19937_64 e2(rd());
-        std::uniform_int_distribution<long long int> dist(std::llround(std::pow(2,61)), std::llround(std::pow(2,62)));
+        std::mt19937_64 e2(seed);
+        std::uniform_int_distribution<long long int> dist(0, INT_MAX);
 
         for (unsigned char i = 0; i < arraySize; i++)
         {
@@ -64,6 +65,12 @@ namespace sat_solver
         // Just need to copy over bits
         bits = new uint64_t[arraySize]; 
         std::memcpy(bits, bitSet.bits, sizeof(uint64_t) * arraySize);
+    }
+
+    // Delete the bits array upon destruction
+    DynamicBitset::~DynamicBitset()
+    {
+        delete[] bits;
     }
 
     // Returns the bit at pos, so implement by finding container uint64 and masking
@@ -127,8 +134,9 @@ namespace sat_solver
     }
 
     // Bitwise operations: All follow same form
-    DynamicBitset DynamicBitset::operator&=(const DynamicBitset& other) 
+    DynamicBitset& DynamicBitset::operator&=(const DynamicBitset& other) 
     {
+        if (arraySize != other.arraySize) throw std::invalid_argument("Mismatch in number of bits in bitwise AND");
         for (unsigned char i = 0; i < arraySize; i++)
         {
             bits[i] &= other.bits[i];
@@ -136,8 +144,9 @@ namespace sat_solver
         return *this;
     }
 
-    DynamicBitset DynamicBitset::operator|=(const DynamicBitset& other) 
+    DynamicBitset& DynamicBitset::operator|=(const DynamicBitset& other) 
     {
+        if (arraySize != other.arraySize) throw std::invalid_argument("Mismatch in number of bits in bitwise OR");
         for (unsigned char i = 0; i < arraySize; i++)
         {
             bits[i] |= other.bits[i];
@@ -145,8 +154,9 @@ namespace sat_solver
         return *this;
     }
 
-    DynamicBitset DynamicBitset::operator^=(const DynamicBitset& other) 
+    DynamicBitset& DynamicBitset::operator^=(const DynamicBitset& other) 
     {
+        if (arraySize != other.arraySize) throw std::invalid_argument("Mismatch in number of bits in bitwise XOR");
         for (unsigned char i = 0; i < arraySize; i++)
         {
             bits[i] ^= other.bits[i];
@@ -155,7 +165,7 @@ namespace sat_solver
     }
 
     // Unary not: Just run unary not on the uint64s
-    DynamicBitset DynamicBitset::operator~() 
+    DynamicBitset& DynamicBitset::operator~() 
     {
         for (unsigned char i = 0; i < arraySize; i++)
         {
@@ -167,7 +177,6 @@ namespace sat_solver
     // Overriding printing: A bitset of 5 bits 0, 1, 0, 1, 0 should print "5'b01010"
     std::ostream& operator<<(std::ostream &stream, DynamicBitset const &v)
     {
-        stream << v.bits[0];//
         stream << v.n << "'b";
         // Using bitsets for fast uint64_t to binary string, print out the contents
         // For the most significant chunk, we want to mask out the top unused bits. e.g. for bitset of 16, 64-16 go unused so don't display
