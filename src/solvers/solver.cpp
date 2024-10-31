@@ -87,8 +87,8 @@ namespace sat_solver
             if (!first) std::cout << ", ";
             
             std::cout << i + 1 << " ↦ ";
-            if (!interpretation.test(i)) std::cout << "⊥";
-            else std::cout << "⊤";
+            if (!interpretation.test(i)) std::cout << "0";
+            else std::cout << "1";
 
             first = false;
         }

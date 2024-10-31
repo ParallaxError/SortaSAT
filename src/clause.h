@@ -21,6 +21,7 @@ namespace sat_solver
 
         // Check if this clause is satisfied by a given interpretation
         bool satisfiedBy(DynamicBitset& interpretation);
+        bool satisfiedBy(DynamicBitset& interpretation, DynamicBitset& mask);
 
         // Used by solver for tautology elimination
         bool isTautology();
@@ -36,7 +37,7 @@ namespace sat_solver
         // Implementation: Two bitsets representing polarity of variables in the clause, and which variables are present
         DynamicBitset polarities;
         DynamicBitset presentVariables;
-        // Because sometimes we get lucky. TODO: Maybe disclude these from the clause set?
+        // Because sometimes we get lucky
         bool tautological;
     };
 }

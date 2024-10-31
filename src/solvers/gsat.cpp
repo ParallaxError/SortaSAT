@@ -5,6 +5,7 @@
 #include "gsat.h"
 #include <iostream>
 #include <cstdint>
+#include <climits>
 
 namespace sat_solver
 {
@@ -22,7 +23,6 @@ namespace sat_solver
     Solution GSAT::solve()
     {
         // Need to generate random uniform numbers in range 0 to 1 for walking
-        // TODO: Can seed here. Infact, can ditch rd alltogether in this, chaos AND DynamicBitset
         std::mt19937 gen(seed);
         std::uniform_int_distribution<long long int> seedDis(0, INT_MAX);
         std::uniform_real_distribution<> dis(0.0, 1.0);
@@ -106,7 +106,7 @@ namespace sat_solver
                     do
                     {
                         variableToFlip = numVariables * dis(gen);
-                        if (variableToFlip == numVariables) variableToFlip = numVariables - 1;
+                        if (variableToFlip == numVariables) variableToFlip = numVariables--;
                     } while (!unsatisfiedClause->variableInClause(variableToFlip));
 
                     interpretation.flip(variableToFlip);

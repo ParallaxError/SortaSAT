@@ -11,8 +11,6 @@
 #include <cstring>
 #include <algorithm>
 
-// TODO: Destructors
-
 namespace sat_solver 
 {
     DynamicBitset::DynamicBitset(size_t numBits) 
@@ -93,6 +91,27 @@ namespace sat_solver
             if (bits[i]) return true; 
         }
         return false;
+    }
+
+    // Returns the conjunction of all the bits in the set
+    bool DynamicBitset::all()
+    {
+        // arraySize between 0-256 so can use unsigned char for iteration
+        for (unsigned char i = 0; i < arraySize; i++)
+        {
+            if (i == 0)
+            {
+                // Apply mask to set bits to 1 
+                uint64_t mask = (1 << (n % 64)) - 1;
+                mask = ~mask;
+                // Bitwise or
+                if ((bits[i] | mask) != UINT64_MAX) return false;
+            } else
+            {
+                if (bits[i] != UINT64_MAX) return false; 
+            }
+        }
+        return true;
     }
 
     size_t DynamicBitset::size()

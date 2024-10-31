@@ -9,6 +9,7 @@
 #include "solver.h"
 #include <cstdlib>
 #include <cmath>
+#include <stack>
 
 namespace sat_solver
 {
@@ -18,6 +19,7 @@ namespace sat_solver
         DynamicBitset assignments;
         DynamicBitset definedInAssignment;
         DynamicBitset annotations;
+        std::stack<unsigned int> assignmentOrder; // Order in which 
 
         Assignment(unsigned int numVariables) : assignments(numVariables), definedInAssignment(numVariables), annotations(numVariables) {}
     };
@@ -31,11 +33,12 @@ namespace sat_solver
 
     Solution solve() override;
     protected:
-        long long int seed;
+        std::mt19937 gen;
+        std::uniform_real_distribution<> dis;
         Assignment* p_assignment; // Maybe under-descriptive, but its just the current assignment we're trying in DPLL
 
         // State transitions: Return true if transition applied
-        // If assignment doesn't satisfy clause, add the first literal present in clause and undefined in assignment
+        // If assignment doesn't satisfy clause, last literal is undefined in assignment but all other literals are defined then add that literal to the assignment
         bool unitPropagate(Clause& clause);
         // If a literal only appears in one polarity, add it with that polarity and confirmed to assignment
         bool pureLiteral();

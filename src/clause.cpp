@@ -58,7 +58,7 @@ namespace sat_solver
     {
         // Hope so
         // TODO: NEGLIGIBLE optimisation, but maybe remove this if I eliminate tautologies from all clause sets
-        if (tautological) return true;
+        // if (tautological) return true;
 
         // Ensure same number of variables
         if (interpretation.size() != presentVariables.size()) throw std::invalid_argument("Size of interpretation does not match size of clause");
@@ -71,6 +71,28 @@ namespace sat_solver
 
         bitSet ^= interpretation;
         bitSet = ~bitSet;
+        bitSet &= presentVariables;
+        return bitSet.any();
+    }
+
+    bool Clause::satisfiedBy(DynamicBitset& interpretation, DynamicBitset& mask)
+    {
+        // Hope so
+        // TODO: NEGLIGIBLE optimisation, but maybe remove this if I eliminate tautologies from all clause sets
+        // if (tautological) return true;
+
+        // Ensure same number of variables
+        if (interpretation.size() != presentVariables.size()) throw std::invalid_argument("Size of interpretation does not match size of clause");
+
+        // To check if the interpretation is a model, we can do three bitwise operations
+        // A bitwise xor followed by not: Bits will be high for each variable iff the polarity in interpretation matches the polarity in the clause
+        // Bitwise and with presentVariables leaves only bits that are present in the clause. If any resulting bits are high, it is satisfied
+
+        DynamicBitset bitSet = DynamicBitset(polarities);
+
+        bitSet ^= interpretation;
+        bitSet = ~bitSet;
+        bitSet &= mask;
         bitSet &= presentVariables;
         return bitSet.any();
     }

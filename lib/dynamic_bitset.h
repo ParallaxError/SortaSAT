@@ -32,6 +32,7 @@ namespace sat_solver
         // Reading methods
         bool test(size_t pos);
         bool any();
+        bool all();
         size_t size();
 
         // Writing methods
