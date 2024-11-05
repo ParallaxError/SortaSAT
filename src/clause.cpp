@@ -53,6 +53,18 @@ namespace sat_solver
         }
     }
 
+    Clause::Clause(size_t numVariables, std::set<int> variableSet):
+        polarities(numVariables),
+        presentVariables(numVariables)
+    {
+        tautological = false;
+        for (int variable : variableSet)
+        {
+            presentVariables.set(abs(variable) - 1);
+            if (variable > 0) polarities.set(variable - 1);
+        }
+    }
+
     // A bitset of size n represents an interpretation of n variables by having bits set to high for 1, low for 0 for each variable corresponding to a bit
     bool Clause::satisfiedBy(DynamicBitset& interpretation)
     {
@@ -70,7 +82,8 @@ namespace sat_solver
         DynamicBitset bitSet = DynamicBitset(polarities);
 
         bitSet ^= interpretation;
-        bitSet = ~bitSet;
+        // TODO: Bad practice
+        ~bitSet;
         bitSet &= presentVariables;
         return bitSet.any();
     }
@@ -91,7 +104,8 @@ namespace sat_solver
         DynamicBitset bitSet = DynamicBitset(polarities);
 
         bitSet ^= interpretation;
-        bitSet = ~bitSet;
+        // TODO: Bad practice
+        ~bitSet;
         bitSet &= mask;
         bitSet &= presentVariables;
         return bitSet.any();
@@ -142,5 +156,17 @@ namespace sat_solver
         }
 
         return stream;
+    }
+
+    std::vector<unsigned int> Clause::toVector()
+    {
+        std::vector<unsigned int> vec; 
+        for (unsigned int i = 0; i < presentVariables.size(); i++)
+        {
+            if (presentVariables.test(i))
+                vec.push_back(i);
+        }
+
+        return vec;
     }
 }

@@ -36,7 +36,7 @@ namespace sat_solver
                 numClauses = std::stoi(line);
 
                 // Create clause set, array of Clause*
-                clauseSet = new Clause*[numClauses];
+                clauseSet.resize(numClauses);
                 continue;
             }
 
@@ -49,20 +49,11 @@ namespace sat_solver
         if (clauseCounter != numClauses) throw std::invalid_argument("Number of clauses defined in DIMACS problem does not match problem specification");
 
         // Universal optimisation: Tautology elimination. If a clause is a tautology, just remove it from the clause set
-        unsigned int numNonTautologies = 0;
-        for (unsigned int i = 0; i < numClauses; i++) if (!clauseSet[i]->isTautology()) numNonTautologies++; // Should this be one line?? Its ok for now..
-
-        // Create a new array of non tautological clauses, populate it and delete the original and all tautologies
-        Clause** newClauseSet = new Clause*[numNonTautologies];
-        unsigned int counter = 0;
-        for (unsigned int i = 0; i < numClauses; i++)
+        for (int i = numClauses - 1; i >= 0; i--)
         {
-            if (clauseSet[i]->isTautology()) delete clauseSet[i];
-            else { newClauseSet[counter] = clauseSet[i]; counter++;}
+            if (clauseSet[i]->isTautology()) clauseSet.erase(clauseSet.begin() + i);
         }
-        numClauses = numNonTautologies;
-        delete[] clauseSet;
-        clauseSet = newClauseSet;
+        numClauses = clauseSet.size();
     }
 
     // For debugging reasons, just print each clause in the set and the number of clauses

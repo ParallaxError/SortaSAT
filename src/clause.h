@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <string>
+#include <set>
 #include "../lib/dynamic_bitset.h"
 
 namespace sat_solver
@@ -18,6 +19,8 @@ namespace sat_solver
     public:
         // Instantiate using a DIMACS clause string
         Clause(size_t numVariables, std::string& clauseString);
+        // Instantiate from set of integers
+        Clause(size_t numVariables, std::set<int> variableSet);
 
         // Check if this clause is satisfied by a given interpretation
         bool satisfiedBy(DynamicBitset& interpretation);
@@ -33,6 +36,9 @@ namespace sat_solver
 
         // Override printing for debug reasons
         friend std::ostream& operator<<(std::ostream &stream, Clause &v);
+
+        // Used in CDCL to iterate over reason clauses
+        std::vector<unsigned int> toVector();
     private:
         // Implementation: Two bitsets representing polarity of variables in the clause, and which variables are present
         DynamicBitset polarities;

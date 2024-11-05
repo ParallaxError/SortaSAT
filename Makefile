@@ -1,5 +1,5 @@
 CC = g++
-CFLAGS = -std=c++17 -Wall -Wextra -g3 -I./src
+CFLAGS = -std=c++17 -Wall -Wextra -g3 -O0 -I./src
 
 SRC_DIR = src
 LIB_DIR = lib

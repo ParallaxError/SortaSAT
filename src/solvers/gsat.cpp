@@ -29,7 +29,8 @@ namespace sat_solver
 
         for (unsigned int i = 0; i < maxTries; i++)
         {
-            DynamicBitset interpretation = DynamicBitset(numVariables, seedDis(gen));
+            //DynamicBitset interpretation = DynamicBitset(numVariables, seedDis(gen));
+            DynamicBitset interpretation = DynamicBitset("100");
             for (unsigned int j = 0; j < maxFlips; j++)
             {
                 // Check if it works!
@@ -55,12 +56,12 @@ namespace sat_solver
                     // Used to decrease the probability of switching to another maximal clause
                     unsigned int maxDuplicatesCount = 1;
                     // Wow, thats a LOT of nested loops... Can't really think of a better way to do this. Modulisation seems unnecessary since this feature is GSAT specific
-                    for (int k = 0; k < numVariables; k++)
+                    for (unsigned int k = 0; k < numVariables; k++)
                     {
                         // Count how many clauses are satisfied
                         interpretation.flip(k);
-                        unsigned int count = 0;
-                        for (int l = 0; l < numClauses; l++) if (clauseSet[l]->satisfiedBy(interpretation)) count++;
+                        int count = 0;
+                        for (unsigned int l = 0; l < numClauses; l++) if (clauseSet[l]->satisfiedBy(interpretation)) count++;
 
                         if (count > maxSatisfiedCount) 
                         {
@@ -73,7 +74,7 @@ namespace sat_solver
                             // Choose randomly whether to pick this equally good flip
                             // The chance of a given element being chosen should decrease so any maximal variable is equally likely
                             maxDuplicatesCount++;
-                            if (dis(gen) < (1.0 / maxDuplicatesCount)) { maxSatisfiedIndex = k; }
+                            if (dis(gen) > (1.0 / maxDuplicatesCount)) maxSatisfiedIndex = k;
                         }                        
 
                         // Flip back
@@ -88,10 +89,9 @@ namespace sat_solver
                     // Randomly select a clause which is false in our set with this interpretation
                     // Use the same decreasing probability as for the other case to ensure an even distribution
                     unsigned int unsatisfiedClausesCount = 0;
-                    unsigned int index = 0;
                     Clause* unsatisfiedClause;
 
-                    for (int k = 0; k < numClauses; k++)
+                    for (unsigned int k = 0; k < numClauses; k++)
                     {
                         if (!clauseSet[k]->satisfiedBy(interpretation))
                         {

@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include "clause.h"
-#include "solvers/classical_dpll.h"
+#include "solvers/cdcl.h"
 //#include <windows.h>
 
 using namespace sat_solver;
@@ -10,8 +10,8 @@ int main() {
     // For printing
     //SetConsoleOutputCP(CP_UTF8); 
 
-    ClassicalDPLL mySolver(5);
-    mySolver.printClauseSet();
+    CDCL mySolver(0);
+    //mySolver.printClauseSet();
     Solution result = mySolver.solve();
 
     if (result == UNSATISFIABLE) std::cout << "UNSATISFIABLE" << std::endl;

@@ -15,7 +15,8 @@ namespace sat_solver
 {
     // Represents an assignment of variables (interpretation) in DPLL
     // A variable can either be undefined, a decision literal or confirmed in an assignment: represented with 3 bitsets
-    struct Assignment {
+    struct Assignment 
+    {
         DynamicBitset assignments;
         DynamicBitset definedInAssignment;
         DynamicBitset annotations;
@@ -31,8 +32,8 @@ namespace sat_solver
     public:
         ClassicalDPLL(long long int seed);
 
-    Solution solve() override;
-    protected:
+        Solution solve() override;
+    private:
         std::mt19937 gen;
         std::uniform_real_distribution<> dis;
         Assignment* p_assignment; // Maybe under-descriptive, but its just the current assignment we're trying in DPLL

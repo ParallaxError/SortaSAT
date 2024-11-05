@@ -10,6 +10,8 @@
 #include <string>
 #include <cstring>
 #include <algorithm>
+#include <iostream>
+#include <sstream>
 
 namespace sat_solver 
 {
@@ -78,7 +80,14 @@ namespace sat_solver
         if (pos >= n) throw std::out_of_range("Bit index out of range");
 
         uint64_t container = bits[pos >> 6];
-        uint64_t mask = 1 << (pos % 64); // Speed of this operation is relying on CISC... Hopefully mod operation exists otherwise I'd be better off rotating
+        uint64_t mask = 1ULL << (pos % 64); // Speed of this operation is relying on CISC... Hopefully mod operation exists otherwise I'd be better off rotating
+        if (pos == 5)
+        {
+            int x = 0;
+            if (x == 1) {
+                std::cout << *this << std::endl;
+            };
+        }
         return container & mask;
     }
 
@@ -102,7 +111,7 @@ namespace sat_solver
             if (i == 0)
             {
                 // Apply mask to set bits to 1 
-                uint64_t mask = (1 << (n % 64)) - 1;
+                uint64_t mask = (1ULL << (n % 64)) - 1ULL;
                 mask = ~mask;
                 // Bitwise or
                 if ((bits[i] | mask) != UINT64_MAX) return false;
@@ -126,7 +135,8 @@ namespace sat_solver
         if (pos >= n) throw std::out_of_range("Bit index out of range");
 
         uint64_t* p_container = bits + (pos >> 6);
-        uint64_t mask = 1 << (pos % 64);
+
+        uint64_t mask = 1ULL << (pos % 64);
         *p_container |= mask; // A | 1 = 1, A | 0 = A. Therefore bitwise or works for setting
     }
 
@@ -137,7 +147,7 @@ namespace sat_solver
         if (pos >= n) throw std::out_of_range("Bit index out of range");
 
         uint64_t* p_container = bits + (pos >> 6);
-        uint64_t mask = 1 << (pos % 64);
+        uint64_t mask = 1ULL << (pos % 64);
         *p_container &= ~mask; // A & 1 = A, A & 0 = 0. Therefore invert the mask and bitwise and to reset
     }
 
@@ -148,7 +158,7 @@ namespace sat_solver
         if (pos >= n) throw std::out_of_range("Bit index out of range");
 
         uint64_t* p_container = bits + (pos >> 6);
-        uint64_t mask = 1 << (pos % 64);
+        uint64_t mask = 1ULL << (pos % 64);
         *p_container ^= mask; // 0 ^ 1 = 1, 1 ^ 1 = 0. Therefore A ^ 1 = ~A so bitwise xor
     }
 
@@ -209,7 +219,7 @@ namespace sat_solver
         {
             std::string bitString = std::bitset<64>(v.bits[i]).to_string();
             std::reverse(bitString.begin(), bitString.end());
-            stream << std::bitset<64>(v.bits[i]);
+            stream << bitString;
         }
 
         return stream;
