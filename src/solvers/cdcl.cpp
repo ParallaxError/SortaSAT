@@ -2,7 +2,6 @@
 //- cdcl.cpp
 //------------------------------
 
-#define DEBUG
 #include "cdcl.h"
 #include <iostream>
 #include <algorithm>
@@ -123,7 +122,6 @@ namespace sat_solver
         if (p_assignment->definedInAssignment.all()) return false;
 
         std::vector<unsigned int> undefinedLiterals;
-        std::cout << p_assignment->definedInAssignment << std::endl;
         for (unsigned int i = 0; i < numVariables; i++)
         {
             // std::cout << "i = " << i << ", test = " << p_assignment->definedInAssignment.test(i) << std::endl;
@@ -133,7 +131,6 @@ namespace sat_solver
 
         // Choose a random literal
         std::uniform_int_distribution<> decisionDistribution(0, undefinedLiterals.size() - 1);
-        std::cout << undefinedLiterals.size() << std::endl;
         unsigned int decision = undefinedLiterals.at(decisionDistribution(gen));
 
         // Add to assignment with decision annotation

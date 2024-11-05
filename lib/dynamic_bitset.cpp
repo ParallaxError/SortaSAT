@@ -10,7 +10,6 @@
 #include <string>
 #include <cstring>
 #include <algorithm>
-#include <iostream>
 #include <sstream>
 
 namespace sat_solver 
@@ -81,13 +80,7 @@ namespace sat_solver
 
         uint64_t container = bits[pos >> 6];
         uint64_t mask = 1ULL << (pos % 64); // Speed of this operation is relying on CISC... Hopefully mod operation exists otherwise I'd be better off rotating
-        if (pos == 5)
-        {
-            int x = 0;
-            if (x == 1) {
-                std::cout << *this << std::endl;
-            };
-        }
+
         return container & mask;
     }
 
@@ -108,7 +101,7 @@ namespace sat_solver
         // arraySize between 0-256 so can use unsigned char for iteration
         for (unsigned char i = 0; i < arraySize; i++)
         {
-            if (i == 0)
+            if (i == arraySize - 1)
             {
                 // Apply mask to set bits to 1 
                 uint64_t mask = (1ULL << (n % 64)) - 1ULL;
@@ -208,19 +201,20 @@ namespace sat_solver
     {
         stream << v.n << "'b";
         // Using bitsets for fast uint64_t to binary string, print out the contents
-        // For the most significant chunk, we want to mask out the top unused bits. e.g. for bitset of 16, 64-16 go unused so don't display
-        std::string msb;
-        msb = std::bitset<64>(v.bits[0]).to_string().erase(0, 64 - (v.n % 64));
-        std::reverse(msb.begin(), msb.end());
-        // Remove the first 64 - n % 64 characters
-        stream << msb;
 
-        for (unsigned char i = 1; i < v.arraySize; i--) 
+        for (unsigned int i = 0; i < v.arraySize - 1; i++) 
         {
             std::string bitString = std::bitset<64>(v.bits[i]).to_string();
             std::reverse(bitString.begin(), bitString.end());
             stream << bitString;
         }
+
+        // For the last chunk, we want to mask out the top unused bits. e.g. for bitset of 16, 64-16 go unused so don't display
+        std::string last;
+        last = std::bitset<64>(v.bits[v.arraySize - 1]).to_string().erase(0, 64 - (v.n % 64));
+        std::reverse(last.begin(), last.end());
+        // Remove the first 64 - n % 64 characters
+        stream << last;
 
         return stream;
     }
