@@ -18,11 +18,5 @@ int main() {
     else if (result == SATISFIABLE) std::cout << "SATISFIABLE" << std::endl;
     else std::cout << "UNKNOWN" << std::endl;
 
-    /*
-    std::string bitString("1111000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111");
-    DynamicBitset set(bitString);
-    std::cout << set << std::endl;
-    */
-
     return 0;
 }

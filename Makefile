@@ -1,5 +1,5 @@
 CC = g++
-CFLAGS = -std=c++17 -Wall -Wextra -O3 -I./src
+CFLAGS = -std=c++17 -Wall -Wextra -g3 -I./src
 
 SRC_DIR = src
 LIB_DIR = lib
@@ -13,16 +13,16 @@ TARGET = sat_solver
 all: build
 
 build: ${OBJS}
-	$(CXX) $(CFLAGS) -o ${TARGET} $(OBJS)
+	$(CC) $(CFLAGS) -o ${TARGET} $(OBJS)
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
-	$(CXX) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD_DIR)/%.o: $(SOLVERS_DIR)/%.cpp | $(BUILD_DIR)
-	$(CXX) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD_DIR)/%.o: $(LIB_DIR)/%.cpp | $(BUILD_DIR)
-	$(CXX) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD_DIR):
 	mkdir $(BUILD_DIR)
