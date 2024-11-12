@@ -79,6 +79,11 @@ namespace sat_solver
         void learn(Clause* clause);
         // Forget clauses from the clause set based on heuristics. TODO: Research Bayardo and Schrag 1997, Goldberg and Novikov 2002
         bool forget();
+        // Random restarts: Use a desired heuristic in solve to decide when. Just jumps back to decision level 0
+        void restart();
+
+        // Luby restarts! https://www.cs.cmu.edu/~mheule/publications/rapid.pdf
+        unsigned int luby(unsigned int i);
     };
 }
 

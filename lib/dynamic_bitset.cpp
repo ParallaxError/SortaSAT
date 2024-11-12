@@ -99,20 +99,23 @@ namespace sat_solver
     bool DynamicBitset::all()
     {
         // arraySize between 0-256 so can use unsigned char for iteration
-        for (unsigned char i = 0; i < arraySize; i++)
+        for (unsigned char i = 0; i < arraySize - 1; i++)
+            if (bits[i] != UINT64_MAX) return false;
+
+        // TODO: Can I cache this?
+        if ((n % 64) != 0)
         {
-            if (i == arraySize - 1)
-            {
-                // Apply mask to set bits to 1 
-                uint64_t mask = (1ULL << (n % 64)) - 1ULL;
-                mask = ~mask;
-                // Bitwise or
-                if ((bits[i] | mask) != UINT64_MAX) return false;
-            } else
-            {
-                if (bits[i] != UINT64_MAX) return false; 
-            }
+            // Apply mask to set bits to 1 
+            uint64_t mask = (1ULL << (n % 64)) - 1ULL;
+            mask = ~mask;
+            // Bitwise or
+            if ((bits[arraySize - 1] | mask) != UINT64_MAX) return false;
+        } 
+        else
+        {
+            if (bits[arraySize - 1] != UINT64_MAX) return false; 
         }
+
         return true;
     }
 

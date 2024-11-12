@@ -1,5 +1,5 @@
 CC = g++
-CFLAGS = -std=c++17 -Wall -Wextra -O3 -march=native -I./src
+CFLAGS = -std=c++17 -Wall -Wextra -O3 -pg -g3 -march=native -I./src
 
 SRC_DIR = src
 LIB_DIR = lib

@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <iterator>
 #include <set>
-// #define DEBUG
 
 namespace sat_solver
 {
@@ -292,6 +291,36 @@ namespace sat_solver
             }
     }
 
+    // Return to decision level 0
+    void CDCL::restart()
+    {
+        while (!p_assignment->assignmentOrder.empty()) 
+        {
+            unsigned int index = p_assignment->assignmentOrder.top();
+
+            if (p_reasons->at(index).decisionLevel == 0) break;
+            
+            p_assignment->assignmentOrder.pop();
+            p_assignment->annotations.reset(index);
+            p_assignment->definedInAssignment.reset(index);
+            p_assignment->assignments.reset(index);
+
+            p_reasons->at(index).decisionLevel = 0;
+            p_reasons->at(index).p_clause = nullptr;
+        }
+
+        while (!p_propagationQueue->empty()) p_propagationQueue->pop();
+        decisionLevel = 0;
+    }
+
+    unsigned int CDCL::luby(unsigned int i)
+    {
+        int k = 1;
+        while ((1 << (k - 1)) < i) k++;
+        if (i == (1 << (k - 1))) return 1 << (k - 1);
+        return luby(i - (1 << (k - 2)));
+    }
+
     // https://homepage.cs.uiowa.edu/~tinelli/papers/NieOT-JACM-06.pdf page 8-11 describes the conflict graph and finding the Unique Implication Point
     unsigned int CDCL::analyseConflict(Clause& conflictingClause, std::set<int>* outClauseSet, int* outUniqueImplicationPoint)
     {
@@ -460,8 +489,23 @@ namespace sat_solver
         //while (pureLiteral());
 
         // Keep applying rules until we have no conflicts and have assigned all literals
+        // Trying out luby restarts
+        unsigned int conflicts = 0;
+        unsigned int restartInterval = 1;
+        unsigned int lubyIndex = 1;
+
         while (true)
         {
+            // Luby restart if needed
+            if (conflicts >= restartInterval)
+            {
+                // Increase the restart interval as dictated by the luby sequence
+                restart();
+                lubyIndex++;
+                restartInterval = 100 * luby(lubyIndex);
+                conflicts = 0;
+            }
+
             Clause* p_conflictClause = processPropagationQueue();
             // If nullptr, we have no conflicts and can either decide or return a model
             if (!p_conflictClause)
@@ -486,6 +530,7 @@ namespace sat_solver
             }
             else
             {
+                conflicts++;
                 // Attempt a backjump, and return unsatisfiable if it returns false
                 if (!backjump(*p_conflictClause)) return UNSATISFIABLE;
                 // Decay variable activities

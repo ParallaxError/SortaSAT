@@ -10,7 +10,7 @@ int main() {
     // For printing
     //SetConsoleOutputCP(CP_UTF8); 
 
-    CDCL mySolver(0, 1.0, 0.97);
+    CDCL mySolver(0, 1.0, 0.95);
     //mySolver.printClauseSet();
     Solution result = mySolver.solve();
 
