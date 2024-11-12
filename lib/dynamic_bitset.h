@@ -46,6 +46,9 @@ namespace sat_solver
         DynamicBitset& operator^=(const DynamicBitset& other); 
         DynamicBitset& operator~();
 
+        // Used in two-watched literals to propagate unit clauses
+        bool isPowerOfTwo();
+
         // Override printing for debug reasons
         friend std::ostream& operator<<(std::ostream &stream, DynamicBitset const &v);
     private:

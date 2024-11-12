@@ -9,6 +9,8 @@
 #include "classical_dpll.h"
 #include <vector>
 #include <queue>
+#include <unordered_set>
+#include <unordered_map>
 
 namespace sat_solver
 {
@@ -22,7 +24,7 @@ namespace sat_solver
     class CDCL : public Solver
     {
     public:
-        CDCL(long long int seed);
+        CDCL(long long int seed, double bumpAmount, double decayFactor);
 
         Solution solve() override;
     private:
@@ -43,8 +45,14 @@ namespace sat_solver
 
         // The two-watched literal scheme https://haz-tech.blogspot.com/2010/08/whos-watching-watch-literals.html?m=1 is implemented for fast unit propagation
         // Store a list of clauses for which each literal is being watched: A literal can be either a positive or negative variable
-        std::vector< std::set<Clause*> > *p_positiveWatchList;
-        std::vector< std::set<Clause*> > *p_negativeWatchList;
+        std::unordered_map< Clause*, std::pair<int, int> >* p_watchedLiterals;
+        std::vector< std::unordered_set<Clause*> > *p_positiveWatchList;
+        std::vector< std::unordered_set<Clause*> > *p_negativeWatchList;
+
+        // Used for Variable State Independent Decaying Sum
+        std::vector< double >* p_activities;
+        double bumpAmount;
+        double decayFactor;
 
         // Set/reset a variable in the assignment, and accordingly unit propagate if needed
         bool setVariable(unsigned int index, bool polarity, bool decision, Clause* reason);
@@ -64,7 +72,7 @@ namespace sat_solver
         // This advanced state is obtained via lemma learning implemented with the same traversal as in MiniSAT
         // http://minisat.se/downloads/MiniSat.pdf Fig. 10 
         // Returns backtrack level
-        unsigned int analyseConflict(Clause& conflictingClause, Clause** pp_outClause, int* p_outNumVariables);
+        unsigned int analyseConflict(Clause& conflictingClause, std::set<int>* outClauseSet, int* outUniqueImplicationPoint);
         bool backjump(Clause& clause);
 
         // Add a given clause, usually a learned backjump clause (lemma) to the clause set

@@ -76,7 +76,7 @@ namespace sat_solver
     bool DynamicBitset::test(size_t pos)
     {
         // TODO: Currently checks for memory safety: Can potentially remove if I'm sure of proposition length
-        if (pos >= n) throw std::out_of_range("Bit index out of range");
+        // if (pos >= n) throw std::out_of_range("Bit index out of range");
 
         uint64_t container = bits[pos >> 6];
         uint64_t mask = 1ULL << (pos % 64); // Speed of this operation is relying on CISC... Hopefully mod operation exists otherwise I'd be better off rotating
@@ -125,7 +125,7 @@ namespace sat_solver
     void DynamicBitset::set(size_t pos)
     {
         // TODO: Currently checks for memory safety: Can potentially remove if I'm sure of proposition length
-        if (pos >= n) throw std::out_of_range("Bit index out of range");
+        // if (pos >= n) throw std::out_of_range("Bit index out of range");
 
         uint64_t* p_container = bits + (pos >> 6);
 
@@ -137,7 +137,7 @@ namespace sat_solver
     void DynamicBitset::reset(size_t pos)
     {
         // TODO: Currently checks for memory safety: Can potentially remove if I'm sure of proposition length
-        if (pos >= n) throw std::out_of_range("Bit index out of range");
+        // if (pos >= n) throw std::out_of_range("Bit index out of range");
 
         uint64_t* p_container = bits + (pos >> 6);
         uint64_t mask = 1ULL << (pos % 64);
@@ -148,7 +148,7 @@ namespace sat_solver
     void DynamicBitset::flip(size_t pos)
     {
         // TODO: Currently checks for memory safety: Can potentially remove if I'm sure of proposition length
-        if (pos >= n) throw std::out_of_range("Bit index out of range");
+        // if (pos >= n) throw std::out_of_range("Bit index out of range");
 
         uint64_t* p_container = bits + (pos >> 6);
         uint64_t mask = 1ULL << (pos % 64);
@@ -196,6 +196,26 @@ namespace sat_solver
         return *this;
     }
 
+    bool DynamicBitset::isPowerOfTwo()
+    {
+        // Exactly one of the bitsets in container must be a power of two
+        bool powerOfTwoFound = false;
+        for (unsigned char i = 0; i < arraySize; i++)
+        {
+            uint64_t container = bits[i];
+            if (!(container & (container-1)))
+            {
+                // Since the bitwise and of any number which is 2^n and that -1 will give 0, if this passes its either that number or zero
+                if (!container) continue;
+                if (powerOfTwoFound) return false;
+                powerOfTwoFound = true;
+            }
+            else return false;
+        }
+
+        return powerOfTwoFound;
+    }
+
     // Overriding printing: A bitset of 5 bits 0, 1, 0, 1, 0 should print "5'b01010"
     std::ostream& operator<<(std::ostream &stream, DynamicBitset const &v)
     {
@@ -210,6 +230,7 @@ namespace sat_solver
         }
 
         // For the last chunk, we want to mask out the top unused bits. e.g. for bitset of 16, 64-16 go unused so don't display
+        // TODO: Erases 64 completely
         std::string last;
         last = std::bitset<64>(v.bits[v.arraySize - 1]).to_string().erase(0, 64 - (v.n % 64));
         std::reverse(last.begin(), last.end());

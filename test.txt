@@ -1,0 +1,96 @@
+Applying rule decision to variable ~15, level 0
+Applying rule unit propagation to clause 15 V 25 for variable 25
+Applying rule decision to variable ~16, level 1
+Applying rule unit propagation to clause 9 V 15 V 16 for variable 9
+Applying rule unit propagation to clause ~1 V ~9 V ~25 for variable ~1
+Applying rule unit propagation to clause ~9 V ~25 V ~26 for variable ~26
+Applying rule unit propagation to clause 1 V ~14 V 24 for variable 24
+Applying rule unit propagation to clause 1 V ~3 V ~25 for variable ~3
+Applying rule unit propagation to clause ~20 V 26 for variable ~20
+Applying rule unit propagation to clause 15 V 21 V 26 for variable 21
+Applying rule unit propagation to clause 3 V 5 V ~9 for variable 5
+Applying rule unit propagation to clause 3 V ~12 V ~14 for variable ~12
+Applying rule unit propagation to clause 16 V 20 V 23 for variable 23
+Applying rule unit propagation to clause 1 V ~19 V 20 for variable ~19
+Applying rule unit propagation to clause ~5 V 8 V ~24 for variable 8
+Applying rule unit propagation to clause 12 V 17 V 26 for variable 17
+Applying rule unit propagation to clause 12 V ~14 V ~18 for variable ~18
+Applying rule unit propagation to clause ~8 V 12 V ~25 for variable ~8
+Applying rule backjump to clause ~8 V 12 V ~25 for variable ~15, backjump clause ~9 V ~25
+Learning 0x1dc740fbb50
+Applying rule decision to variable ~20, level 1
+Applying rule decision to variable ~23, level 2
+Applying rule unit propagation to clause 16 V 20 V 23 for variable 16
+Applying rule unit propagation to clause ~16 V 25 for variable 25
+Applying rule unit propagation to clause ~9 V ~25 for variable ~9
+Applying rule unit propagation to clause 3 V 9 V ~14 for variable 3
+Applying rule unit propagation to clause ~3 V ~11 for variable ~11
+Applying rule unit propagation to clause ~3 V 9 V 18 for variable 18
+Applying rule unit propagation to clause ~3 V 7 for variable 7
+Applying rule unit propagation to clause 1 V ~3 V ~25 for variable 1
+Applying rule unit propagation to clause 12 V ~14 V ~18 for variable 12
+Applying rule unit propagation to clause 9 V ~18 V 21 for variable 21
+Applying rule unit propagation to clause ~17 V ~18 V 23 for variable ~17
+Applying rule unit propagation to clause ~7 V ~12 V 20 for variable ~12
+Applying rule backjump to clause ~7 V ~12 V 20 for variable ~15, backjump clause 9 V 20
+Learning 0x1dc740fc6d0
+Applying rule decision to variable ~17, level 2
+Applying rule decision to variable ~23, level 3
+Applying rule unit propagation to clause 17 V ~22 V 23 for variable ~22
+Applying rule decision to variable ~12, level 4
+Applying rule unit propagation to clause 12 V 17 V 26 for variable 26
+Applying rule unit propagation to clause 12 V ~14 V ~18 for variable ~18
+Applying rule unit propagation to clause ~5 V 12 V 17 for variable ~5
+Applying rule unit propagation to clause ~9 V 12 V 17 for variable ~9
+Applying rule unit propagation to clause ~19 V ~26 for variable ~19
+Applying rule unit propagation to clause ~7 V 17 V ~26 for variable ~7
+Applying rule unit propagation to clause ~3 V 9 V 18 for variable ~3
+Applying rule unit propagation to clause 9 V 15 V 16 for variable 16
+Applying rule unit propagation to clause 9 V 20 for variable 20
+Applying rule unit propagation to clause 3 V 9 V ~14 for variable 3
+Applying rule backjump to clause 3 V 9 V ~14 for variable ~15, backjump clause 12 V 17
+Learning 0x1dc740fc010
+Applying rule decision to variable ~23, level 3
+Applying rule decision to variable ~10, level 4
+Applying rule decision to variable ~17, level 5
+Applying rule unit propagation to clause 10 V ~12 V 17 for variable ~12
+Applying rule unit propagation to clause 12 V 17 for variable 12
+Applying rule backjump to clause 12 V 17 for variable ~23, backjump clause 10 V 17
+Learning 0x1dc740fc410
+Applying rule decision to variable ~17, level 5
+Applying rule unit propagation to clause 12 V 17 for variable 12
+Applying rule unit propagation to clause 10 V 17 for variable 10
+Applying rule unit propagation to clause 17 V ~22 V 23 for variable ~22
+Applying rule unit propagation to clause ~12 V 15 V ~20 for variable ~20
+Applying rule unit propagation to clause 3 V ~12 V ~14 for variable 3
+Applying rule unit propagation to clause ~4 V ~10 for variable ~4
+Applying rule unit propagation to clause ~10 V ~14 V 19 for variable 19
+Applying rule unit propagation to clause ~10 V ~12 V ~19 for variable ~19
+Applying rule backjump to clause ~10 V ~12 V ~19 back to decision level 0, backjump clause 17 to decision level 0
+Learning 0x1dc740fc190
+Applying rule unit propagation to clause 8 V ~17 for variable 8
+Applying rule decision to variable ~11, level 0
+Applying rule decision to variable ~13, level 1
+Applying rule unit propagation to clause 13 V 21 for variable 21
+Applying rule unit propagation to clause 4 V ~17 V ~21 for variable 4
+Applying rule unit propagation to clause ~4 V ~10 for variable ~10
+Applying rule unit propagation to clause ~4 V 13 V 18 for variable 18
+Applying rule unit propagation to clause ~17 V ~18 V 23 for variable 23
+Applying rule decision to variable ~7, level 2
+Applying rule unit propagation to clause ~3 V 7 for variable ~3
+Applying rule decision to variable ~25, level 3
+Applying rule unit propagation to clause ~16 V 25 for variable ~16
+Applying rule unit propagation to clause 15 V 25 for variable 15
+Applying rule unit propagation to clause 10 V 12 V ~15 for variable 12
+Applying rule unit propagation to clause 3 V ~12 V ~14 for variable ~14
+Applying rule unit propagation to clause ~1 V ~12 V 13 for variable ~1
+Applying rule unit propagation to clause 9 V 14 V ~23 for variable 9
+Applying rule unit propagation to clause 2 V ~9 V ~17 for variable 2
+Applying rule unit propagation to clause 3 V 5 V ~9 for variable 5
+Applying rule unit propagation to clause ~2 V 13 V 24 for variable 24
+Applying rule unit propagation to clause ~2 V ~21 V 22 for variable 22
+Applying rule unit propagation to clause ~17 V ~19 V ~24 for variable ~19
+Applying rule decision to variable ~6, level 4
+Applying rule decision to variable ~26, level 5
+Applying rule unit propagation to clause ~20 V 26 for variable ~20
+Model found! {1 Γåª 0, 2 Γåª 1, 3 Γåª 0, 4 Γåª 1, 5 Γåª 1, 6 Γåª 0, 7 Γåª 0, 8 Γåª 1, 9 Γåª 1, 10 Γåª 0, 11 Γåª 0, 12 Γåª 1, 13 Γåª 0, 14 Γåª 0, 15 Γåª 1, 16 Γåª 0, 17 Γåª 1, 18 Γåª 1, 19 Γåª 0, 20 Γåª 0, 21 Γåª 1, 22 Γåª 1, 23 Γåª 1, 24 Γåª 1, 25 Γåª 0, 26 Γå

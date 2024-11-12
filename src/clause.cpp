@@ -39,6 +39,7 @@ namespace sat_solver
                     }
                 }
                 presentVariables.set(abs(variable) - 1);
+                presentVariableSet.insert(abs(variable) - 1);
 
                 // Set polarity accordingly
                 if (variable < 0) polarities.reset(abs(variable) - 1);
@@ -61,6 +62,7 @@ namespace sat_solver
         for (int variable : variableSet)
         {
             presentVariables.set(abs(variable) - 1);
+            presentVariableSet.insert(abs(variable) - 1);
             if (variable > 0) polarities.set(variable - 1);
         }
     }
@@ -123,12 +125,18 @@ namespace sat_solver
 
     bool Clause::variableInClause(size_t pos)
     {
-        return presentVariables.test(pos);
+        return presentVariableSet.find(pos) != presentVariableSet.end();
     }
 
     bool Clause::polarityOf(size_t pos)
     {
         return polarities.test(pos);
+    }
+
+    bool Clause::isUnit()
+    {
+        // Call the accompanying function from DynamicBitset
+        return presentVariables.isPowerOfTwo();
     }
 
     // Printing clauses for debug in the form e.g. 1 ∨ ¬3 ∨ 5
@@ -168,5 +176,10 @@ namespace sat_solver
         }
 
         return vec;
+    }
+
+    std::unordered_set<unsigned int>& Clause::getPresentVariables()
+    {
+        return presentVariableSet;
     }
 }

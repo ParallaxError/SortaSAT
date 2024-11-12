@@ -179,7 +179,7 @@ namespace sat_solver
             p_assignment->assignments.reset(index);
         }
 
-        return false; // ??? TODO: Maybe raise exception if this is reached
+        return false;
     }
 
     // Classical DPLL just involves applying the above 5 transition rules until no more can be applied

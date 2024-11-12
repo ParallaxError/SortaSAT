@@ -101,7 +101,6 @@ namespace sat_solver
                     }
 
                     // Find a random clause that is satisfied in k
-                    // TODO: Reminder to cull empty clauses. If one is present we should actually always mark false... but idk if empty clauses r possible
                     unsigned int variableToFlip = 0;
                     do
                     {

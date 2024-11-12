@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <string>
 #include <set>
+#include <unordered_set>
 #include "../lib/dynamic_bitset.h"
 
 namespace sat_solver
@@ -34,15 +35,22 @@ namespace sat_solver
         bool variableInClause(size_t pos);
         bool polarityOf(size_t pos);
 
+        // Used in the two-watched literals approach to immediately propagate unit clauses
+        bool isUnit();
+
         // Override printing for debug reasons
         friend std::ostream& operator<<(std::ostream &stream, Clause &v);
 
         // Used in CDCL to iterate over reason clauses
         std::vector<unsigned int> toVector();
+        std::unordered_set<unsigned int>& getPresentVariables();
     private:
         // Implementation: Two bitsets representing polarity of variables in the clause, and which variables are present
         DynamicBitset polarities;
         DynamicBitset presentVariables;
+        // Alteration for CDCL: Unordered set contains variables present in the clause to allow O(1) lookup
+        std::unordered_set<unsigned int> presentVariableSet;
+
         // Because sometimes we get lucky
         bool tautological;
     };

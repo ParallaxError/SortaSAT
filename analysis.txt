@@ -1,0 +1,386 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls   s/call   s/call  name    
+ 50.40     29.36    29.36 220780522     0.00     0.00  sat_solver::CDCL::unitPropagate(sat_solver::Clause&, unsigned int, bool)
+ 34.78     49.62    20.26 218348659     0.00     0.00  sat_solver::CDCL::decide()
+  7.76     54.14     4.52    61035     0.00     0.00  sat_solver::CDCL::processPropagationQueue()
+  6.20     57.75     3.61 1846363644     0.00     0.00  sat_solver::DynamicBitset::test(unsigned long)
+  0.65     58.13     0.38 1152222219     0.00     0.00  sat_solver::Clause::polarityOf(unsigned long)
+  0.05     58.16     0.03   376826     0.00     0.00  std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int>(int&&)
+  0.03     58.18     0.02 221142813     0.00     0.00  sat_solver::Clause::getPresentVariables()
+  0.03     58.20     0.02     1349     0.00     0.00  std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&)
+  0.02     58.21     0.01  1168665     0.00     0.00  _GLOBAL__sub_I_main
+  0.02     58.22     0.01    27275     0.00     0.00  sat_solver::DynamicBitset::isPowerOfTwo()
+  0.02     58.23     0.01    26763     0.00     0.00  sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*)
+  0.02     58.24     0.01    26763     0.00     0.00  sat_solver::CDCL::learn(sat_solver::Clause*)
+  0.02     58.25     0.01    26763     0.00     0.00  sat_solver::Clause::Clause(unsigned long, std::set<int, std::less<int>, std::allocator<int> >)
+  0.00     58.25     0.00  4200103     0.00     0.00  sat_solver::DynamicBitset::reset(unsigned long)
+  0.00     58.25     0.00  2745428     0.00     0.00  sat_solver::DynamicBitset::set(unsigned long)
+  0.00     58.25     0.00  2493932     0.00     0.00  sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*)
+  0.00     58.25     0.00   312599     0.00     0.00  std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<sat_solver::Clause*, false>*, unsigned long)
+  0.00     58.25     0.00   160467     0.00     0.00  sat_solver::Clause::variableInClause(unsigned long)
+  0.00     58.25     0.00    81328     0.00     0.00  sat_solver::DynamicBitset::DynamicBitset(unsigned long)
+  0.00     58.25     0.00    41746     0.00     0.00  std::_Hashtable<unsigned int, unsigned int, std::allocator<unsigned int>, std::__detail::_Identity, std::equal_to<unsigned int>, std::hash<unsigned int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&)
+  0.00     58.25     0.00    34271     0.00     0.00  sat_solver::DynamicBitset::all()
+  0.00     58.25     0.00    27275     0.00     0.00  sat_solver::Clause::isUnit()
+  0.00     58.25     0.00    27264     0.00     0.00  std::pair<std::__detail::_Node_iterator<std::pair<sat_solver::Clause* const, std::pair<int, int> >, false, false>, bool> std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_emplace<std::pair<sat_solver::Clause* const, std::pair<int, int> > >(std::integral_constant<bool, true>, std::pair<sat_solver::Clause* const, std::pair<int, int> >&&)
+  0.00     58.25     0.00    26764     0.00     0.00  sat_solver::CDCL::backjump(sat_solver::Clause&)
+  0.00     58.25     0.00    26764     0.00     0.00  std::_Deque_base<unsigned int, std::allocator<unsigned int> >::_M_initialize_map(unsigned long)
+  0.00     58.25     0.00    26763     0.00     0.00  sat_solver::DynamicBitset::~DynamicBitset()
+  0.00     58.25     0.00    26763     0.00     0.00  __gnu_cxx::__enable_if<std::__is_random_access_iter<unsigned int*, std::iterator_traits<unsigned int*>::iterator_category>::__value, std::_Deque_iterator<unsigned int, unsigned int&, unsigned int*> >::__type std::__copy_move_a1<false, unsigned int*, unsigned int>(unsigned int*, unsigned int*, std::_Deque_iterator<unsigned int, unsigned int&, unsigned int*>)
+  0.00     58.25     0.00      518     0.00     0.00  sat_solver::Clause::isTautology()
+  0.00     58.25     0.00      518     0.00     0.00  sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)
+  0.00     58.25     0.00       12     0.00     0.00  std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&)
+  0.00     58.25     0.00        6     0.00     0.00  void std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> >::_M_realloc_insert<sat_solver::Clause* const&>(__gnu_cxx::__normal_iterator<sat_solver::Clause**, std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> > >, sat_solver::Clause* const&)
+  0.00     58.25     0.00        1     0.00    58.25  sat_solver::CDCL::solve()
+  0.00     58.25     0.00        1     0.00     0.00  sat_solver::CDCL::CDCL(long long)
+  0.00     58.25     0.00        1     0.00     0.00  sat_solver::Solver::constructClauseSet()
+  0.00     58.25     0.00        1     0.00     0.00  std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> >::_M_default_append(unsigned long)
+
+ %         the percentage of the total running time of the
+time       program used by this function.
+
+cumulative a running sum of the number of seconds accounted
+ seconds   for by this function and those listed above it.
+
+ self      the number of seconds accounted for by this
+seconds    function alone.  This is the major sort for this
+           listing.
+
+calls      the number of times this function was invoked, if
+           this function is profiled, else blank.
+
+ self      the average number of milliseconds spent in this
+ms/call    function per call, if this function is profiled,
+	   else blank.
+
+ total     the average number of milliseconds spent in this
+ms/call    function and its descendents per call, if this
+	   function is profiled, else blank.
+
+name       the name of the function.  This is the minor sort
+           for this listing. The index shows the location of
+	   the function in the gprof listing. If the index is
+	   in parenthesis it shows where it would appear in
+	   the gprof listing if it were to be printed.
+
+Copyright (C) 2012-2022 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+		     Call graph (explanation follows)
+
+
+granularity: each sample hit covers 4 byte(s) for 0.02% of 58.25 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]    100.0    0.00   58.25                 main [1]
+                0.00   58.25       1/1           sat_solver::CDCL::solve() [2]
+                0.00    0.00       1/1           sat_solver::CDCL::CDCL(long long) [20]
+                0.00    0.00       1/41746       std::_Hashtable<unsigned int, unsigned int, std::allocator<unsigned int>, std::__detail::_Identity, std::equal_to<unsigned int>, std::hash<unsigned int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&) [32]
+-----------------------------------------------
+                0.00   58.25       1/1           main [1]
+[2]    100.0    0.00   58.25       1         sat_solver::CDCL::solve() [2]
+                4.52   53.65   61035/61035       sat_solver::CDCL::processPropagationQueue() [3]
+                0.00    0.08   26764/26764       sat_solver::CDCL::backjump(sat_solver::Clause&) [8]
+                0.00    0.00  608255/1846363644     sat_solver::DynamicBitset::test(unsigned long) [6]
+                0.00    0.00   34271/2493932     sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+                0.00    0.00     512/27275       sat_solver::DynamicBitset::isPowerOfTwo() [17]
+                0.00    0.00    1024/218348659     sat_solver::CDCL::decide() [5]
+                0.00    0.00    2048/1152222219     sat_solver::Clause::polarityOf(unsigned long) [7]
+                0.00    0.00   34271/34271       sat_solver::DynamicBitset::all() [33]
+                0.00    0.00   31899/160467      sat_solver::Clause::variableInClause(unsigned long) [30]
+                0.00    0.00     512/27275       sat_solver::Clause::isUnit() [34]
+                0.00    0.00     512/27264       std::pair<std::__detail::_Node_iterator<std::pair<sat_solver::Clause* const, std::pair<int, int> >, false, false>, bool> std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_emplace<std::pair<sat_solver::Clause* const, std::pair<int, int> > >(std::integral_constant<bool, true>, std::pair<sat_solver::Clause* const, std::pair<int, int> >&&) [35]
+-----------------------------------------------
+                4.52   53.65   61035/61035       sat_solver::CDCL::solve() [2]
+[3]     99.9    4.52   53.65   61035         sat_solver::CDCL::processPropagationQueue() [3]
+               29.36   24.27 220780522/220780522     sat_solver::CDCL::unitPropagate(sat_solver::Clause&, unsigned int, bool) [4]
+                0.00    0.02 2432887/2493932     sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+-----------------------------------------------
+               29.36   24.27 220780522/220780522     sat_solver::CDCL::processPropagationQueue() [3]
+[4]     92.1   29.36   24.27 220780522         sat_solver::CDCL::unitPropagate(sat_solver::Clause&, unsigned int, bool) [4]
+               20.26    0.02 218347635/218348659     sat_solver::CDCL::decide() [5]
+                3.59    0.00 1838676942/1846363644     sat_solver::DynamicBitset::test(unsigned long) [6]
+                0.38    0.00 1152113152/1152222219     sat_solver::Clause::polarityOf(unsigned long) [7]
+                0.02    0.00 220780522/221142813     sat_solver::Clause::getPresentVariables() [12]
+-----------------------------------------------
+                0.00    0.00    1024/218348659     sat_solver::CDCL::solve() [2]
+               20.26    0.02 218347635/218348659     sat_solver::CDCL::unitPropagate(sat_solver::Clause&, unsigned int, bool) [4]
+[5]     34.8   20.26    0.02 218348659         sat_solver::CDCL::decide() [5]
+                0.00    0.02  259095/312599      std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<sat_solver::Clause*, false>*, unsigned long) [13]
+-----------------------------------------------
+                0.00    0.00    1563/1846363644     sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) [19]
+                0.00    0.00  107019/1846363644     sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+                0.00    0.00  608255/1846363644     sat_solver::CDCL::solve() [2]
+                0.01    0.00 2922447/1846363644     sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+                0.01    0.00 4047418/1846363644     sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+                3.59    0.00 1838676942/1846363644     sat_solver::CDCL::unitPropagate(sat_solver::Clause&, unsigned int, bool) [4]
+[6]      6.2    3.61    0.00 1846363644         sat_solver::DynamicBitset::test(unsigned long) [6]
+-----------------------------------------------
+                0.00    0.00    2048/1152222219     sat_solver::CDCL::solve() [2]
+                0.00    0.00  107019/1152222219     sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+                0.38    0.00 1152113152/1152222219     sat_solver::CDCL::unitPropagate(sat_solver::Clause&, unsigned int, bool) [4]
+[7]      0.7    0.38    0.00 1152222219         sat_solver::Clause::polarityOf(unsigned long) [7]
+-----------------------------------------------
+                0.00    0.08   26764/26764       sat_solver::CDCL::solve() [2]
+[8]      0.1    0.00    0.08   26764         sat_solver::CDCL::backjump(sat_solver::Clause&) [8]
+                0.01    0.04   26763/26763       sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+                0.01    0.01   26763/26763       sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+                0.01    0.00   26763/26763       sat_solver::Clause::Clause(unsigned long, std::set<int, std::less<int>, std::allocator<int> >) [18]
+                0.00    0.00  228219/1168665     _GLOBAL__sub_I_main [16]
+                0.00    0.00   26763/2493932     sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+                0.00    0.00 2821245/4200103     sat_solver::DynamicBitset::reset(unsigned long) [28]
+-----------------------------------------------
+                0.01    0.04   26763/26763       sat_solver::CDCL::backjump(sat_solver::Clause&) [8]
+[9]      0.1    0.01    0.04   26763         sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+                0.03    0.00  376826/376826      std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int>(int&&) [10]
+                0.01    0.00 2922447/1846363644     sat_solver::DynamicBitset::test(unsigned long) [6]
+                0.00    0.00  362291/221142813     sat_solver::Clause::getPresentVariables() [12]
+                0.00    0.00  717192/2745428     sat_solver::DynamicBitset::set(unsigned long) [29]
+                0.00    0.00   26763/81328       sat_solver::DynamicBitset::DynamicBitset(unsigned long) [31]
+                0.00    0.00   26763/26764       std::_Deque_base<unsigned int, std::allocator<unsigned int> >::_M_initialize_map(unsigned long) [36]
+                0.00    0.00   26763/26763       sat_solver::DynamicBitset::~DynamicBitset() [37]
+                0.00    0.00   26763/26763       __gnu_cxx::__enable_if<std::__is_random_access_iter<unsigned int*, std::iterator_traits<unsigned int*>::iterator_category>::__value, std::_Deque_iterator<unsigned int, unsigned int&, unsigned int*> >::__type std::__copy_move_a1<false, unsigned int*, unsigned int>(unsigned int*, unsigned int*, std::_Deque_iterator<unsigned int, unsigned int&, unsigned int*>) [38]
+-----------------------------------------------
+                0.03    0.00  376826/376826      sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+[10]     0.1    0.03    0.00  376826         std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int>(int&&) [10]
+-----------------------------------------------
+                0.01    0.01   26763/26763       sat_solver::CDCL::backjump(sat_solver::Clause&) [8]
+[11]     0.0    0.01    0.01   26763         sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+                0.01    0.00   26763/27275       sat_solver::DynamicBitset::isPowerOfTwo() [17]
+                0.00    0.00   53504/312599      std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<sat_solver::Clause*, false>*, unsigned long) [13]
+                0.00    0.00  107019/1846363644     sat_solver::DynamicBitset::test(unsigned long) [6]
+                0.00    0.00  107019/1152222219     sat_solver::Clause::polarityOf(unsigned long) [7]
+                0.00    0.00      11/2493932     sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+                0.00    0.00  128568/160467      sat_solver::Clause::variableInClause(unsigned long) [30]
+                0.00    0.00   26763/27275       sat_solver::Clause::isUnit() [34]
+                0.00    0.00   26752/27264       std::pair<std::__detail::_Node_iterator<std::pair<sat_solver::Clause* const, std::pair<int, int> >, false, false>, bool> std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_emplace<std::pair<sat_solver::Clause* const, std::pair<int, int> > >(std::integral_constant<bool, true>, std::pair<sat_solver::Clause* const, std::pair<int, int> >&&) [35]
+                0.00    0.00       6/6           void std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> >::_M_realloc_insert<sat_solver::Clause* const&>(__gnu_cxx::__normal_iterator<sat_solver::Clause**, std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> > >, sat_solver::Clause* const&) [41]
+-----------------------------------------------
+                0.00    0.00  362291/221142813     sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+                0.02    0.00 220780522/221142813     sat_solver::CDCL::unitPropagate(sat_solver::Clause&, unsigned int, bool) [4]
+[12]     0.0    0.02    0.00 221142813         sat_solver::Clause::getPresentVariables() [12]
+-----------------------------------------------
+                0.00    0.00   53504/312599      sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+                0.00    0.02  259095/312599      sat_solver::CDCL::decide() [5]
+[13]     0.0    0.00    0.02  312599         std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<sat_solver::Clause*, false>*, unsigned long) [13]
+                0.02    0.00    1349/1349        std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&) [14]
+-----------------------------------------------
+                0.02    0.00    1349/1349        std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<sat_solver::Clause*, false>*, unsigned long) [13]
+[14]     0.0    0.02    0.00    1349         std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&) [14]
+-----------------------------------------------
+                0.00    0.00      11/2493932     sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+                0.00    0.00   26763/2493932     sat_solver::CDCL::backjump(sat_solver::Clause&) [8]
+                0.00    0.00   34271/2493932     sat_solver::CDCL::solve() [2]
+                0.00    0.02 2432887/2493932     sat_solver::CDCL::processPropagationQueue() [3]
+[15]     0.0    0.00    0.02 2493932         sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+                0.01    0.00  940446/1168665     _GLOBAL__sub_I_main [16]
+                0.01    0.00 4047418/1846363644     sat_solver::DynamicBitset::test(unsigned long) [6]
+                0.00    0.00 1443237/2745428     sat_solver::DynamicBitset::set(unsigned long) [29]
+                0.00    0.00 1378101/4200103     sat_solver::DynamicBitset::reset(unsigned long) [28]
+-----------------------------------------------
+                              175459             _GLOBAL__sub_I_main [16]
+                0.00    0.00  228219/1168665     sat_solver::CDCL::backjump(sat_solver::Clause&) [8]
+                0.01    0.00  940446/1168665     sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+[16]     0.0    0.01    0.00 1168665+175459  _GLOBAL__sub_I_main [16]
+                              175459             _GLOBAL__sub_I_main [16]
+-----------------------------------------------
+                0.00    0.00     512/27275       sat_solver::CDCL::solve() [2]
+                0.01    0.00   26763/27275       sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+[17]     0.0    0.01    0.00   27275         sat_solver::DynamicBitset::isPowerOfTwo() [17]
+-----------------------------------------------
+                0.01    0.00   26763/26763       sat_solver::CDCL::backjump(sat_solver::Clause&) [8]
+[18]     0.0    0.01    0.00   26763         sat_solver::Clause::Clause(unsigned long, std::set<int, std::less<int>, std::allocator<int> >) [18]
+                0.00    0.00  582664/2745428     sat_solver::DynamicBitset::set(unsigned long) [29]
+                0.00    0.00   53526/81328       sat_solver::DynamicBitset::DynamicBitset(unsigned long) [31]
+                0.00    0.00   41227/41746       std::_Hashtable<unsigned int, unsigned int, std::allocator<unsigned int>, std::__detail::_Identity, std::equal_to<unsigned int>, std::hash<unsigned int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&) [32]
+-----------------------------------------------
+                0.00    0.00     518/518         sat_solver::Solver::constructClauseSet() [21]
+[19]     0.0    0.00    0.00     518         sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) [19]
+                0.00    0.00    1563/1846363644     sat_solver::DynamicBitset::test(unsigned long) [6]
+                0.00    0.00    2335/2745428     sat_solver::DynamicBitset::set(unsigned long) [29]
+                0.00    0.00    1036/81328       sat_solver::DynamicBitset::DynamicBitset(unsigned long) [31]
+                0.00    0.00     757/4200103     sat_solver::DynamicBitset::reset(unsigned long) [28]
+                0.00    0.00     518/41746       std::_Hashtable<unsigned int, unsigned int, std::allocator<unsigned int>, std::__detail::_Identity, std::equal_to<unsigned int>, std::hash<unsigned int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&) [32]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[20]     0.0    0.00    0.00       1         sat_solver::CDCL::CDCL(long long) [20]
+                0.00    0.00       1/1           sat_solver::Solver::constructClauseSet() [21]
+                0.00    0.00       3/81328       sat_solver::DynamicBitset::DynamicBitset(unsigned long) [31]
+                0.00    0.00       1/26764       std::_Deque_base<unsigned int, std::allocator<unsigned int> >::_M_initialize_map(unsigned long) [36]
+-----------------------------------------------
+                0.00    0.00       1/1           sat_solver::CDCL::CDCL(long long) [20]
+[21]     0.0    0.00    0.00       1         sat_solver::Solver::constructClauseSet() [21]
+                0.00    0.00     518/518         sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) [19]
+                0.00    0.00     518/518         sat_solver::Clause::isTautology() [39]
+                0.00    0.00       1/1           std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> >::_M_default_append(unsigned long) [42]
+-----------------------------------------------
+                0.00    0.00     757/4200103     sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) [19]
+                0.00    0.00 1378101/4200103     sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+                0.00    0.00 2821245/4200103     sat_solver::CDCL::backjump(sat_solver::Clause&) [8]
+[28]     0.0    0.00    0.00 4200103         sat_solver::DynamicBitset::reset(unsigned long) [28]
+-----------------------------------------------
+                0.00    0.00    2335/2745428     sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) [19]
+                0.00    0.00  582664/2745428     sat_solver::Clause::Clause(unsigned long, std::set<int, std::less<int>, std::allocator<int> >) [18]
+                0.00    0.00  717192/2745428     sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+                0.00    0.00 1443237/2745428     sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [15]
+[29]     0.0    0.00    0.00 2745428         sat_solver::DynamicBitset::set(unsigned long) [29]
+-----------------------------------------------
+                0.00    0.00   31899/160467      sat_solver::CDCL::solve() [2]
+                0.00    0.00  128568/160467      sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+[30]     0.0    0.00    0.00  160467         sat_solver::Clause::variableInClause(unsigned long) [30]
+-----------------------------------------------
+                0.00    0.00       3/81328       sat_solver::CDCL::CDCL(long long) [20]
+                0.00    0.00    1036/81328       sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) [19]
+                0.00    0.00   26763/81328       sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+                0.00    0.00   53526/81328       sat_solver::Clause::Clause(unsigned long, std::set<int, std::less<int>, std::allocator<int> >) [18]
+[31]     0.0    0.00    0.00   81328         sat_solver::DynamicBitset::DynamicBitset(unsigned long) [31]
+-----------------------------------------------
+                0.00    0.00       1/41746       main [1]
+                0.00    0.00     518/41746       sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) [19]
+                0.00    0.00   41227/41746       sat_solver::Clause::Clause(unsigned long, std::set<int, std::less<int>, std::allocator<int> >) [18]
+[32]     0.0    0.00    0.00   41746         std::_Hashtable<unsigned int, unsigned int, std::allocator<unsigned int>, std::__detail::_Identity, std::equal_to<unsigned int>, std::hash<unsigned int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&) [32]
+-----------------------------------------------
+                0.00    0.00   34271/34271       sat_solver::CDCL::solve() [2]
+[33]     0.0    0.00    0.00   34271         sat_solver::DynamicBitset::all() [33]
+-----------------------------------------------
+                0.00    0.00     512/27275       sat_solver::CDCL::solve() [2]
+                0.00    0.00   26763/27275       sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+[34]     0.0    0.00    0.00   27275         sat_solver::Clause::isUnit() [34]
+-----------------------------------------------
+                0.00    0.00     512/27264       sat_solver::CDCL::solve() [2]
+                0.00    0.00   26752/27264       sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+[35]     0.0    0.00    0.00   27264         std::pair<std::__detail::_Node_iterator<std::pair<sat_solver::Clause* const, std::pair<int, int> >, false, false>, bool> std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_emplace<std::pair<sat_solver::Clause* const, std::pair<int, int> > >(std::integral_constant<bool, true>, std::pair<sat_solver::Clause* const, std::pair<int, int> >&&) [35]
+                0.00    0.00      12/12          std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) [40]
+-----------------------------------------------
+                0.00    0.00       1/26764       sat_solver::CDCL::CDCL(long long) [20]
+                0.00    0.00   26763/26764       sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+[36]     0.0    0.00    0.00   26764         std::_Deque_base<unsigned int, std::allocator<unsigned int> >::_M_initialize_map(unsigned long) [36]
+-----------------------------------------------
+                0.00    0.00   26763/26763       sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+[37]     0.0    0.00    0.00   26763         sat_solver::DynamicBitset::~DynamicBitset() [37]
+-----------------------------------------------
+                0.00    0.00   26763/26763       sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [9]
+[38]     0.0    0.00    0.00   26763         __gnu_cxx::__enable_if<std::__is_random_access_iter<unsigned int*, std::iterator_traits<unsigned int*>::iterator_category>::__value, std::_Deque_iterator<unsigned int, unsigned int&, unsigned int*> >::__type std::__copy_move_a1<false, unsigned int*, unsigned int>(unsigned int*, unsigned int*, std::_Deque_iterator<unsigned int, unsigned int&, unsigned int*>) [38]
+-----------------------------------------------
+                0.00    0.00     518/518         sat_solver::Solver::constructClauseSet() [21]
+[39]     0.0    0.00    0.00     518         sat_solver::Clause::isTautology() [39]
+-----------------------------------------------
+                0.00    0.00      12/12          std::pair<std::__detail::_Node_iterator<std::pair<sat_solver::Clause* const, std::pair<int, int> >, false, false>, bool> std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_emplace<std::pair<sat_solver::Clause* const, std::pair<int, int> > >(std::integral_constant<bool, true>, std::pair<sat_solver::Clause* const, std::pair<int, int> >&&) [35]
+[40]     0.0    0.00    0.00      12         std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&) [40]
+-----------------------------------------------
+                0.00    0.00       6/6           sat_solver::CDCL::learn(sat_solver::Clause*) [11]
+[41]     0.0    0.00    0.00       6         void std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> >::_M_realloc_insert<sat_solver::Clause* const&>(__gnu_cxx::__normal_iterator<sat_solver::Clause**, std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> > >, sat_solver::Clause* const&) [41]
+-----------------------------------------------
+                0.00    0.00       1/1           sat_solver::Solver::constructClauseSet() [21]
+[42]     0.0    0.00    0.00       1         std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> >::_M_default_append(unsigned long) [42]
+-----------------------------------------------
+
+ This table describes the call tree of the program, and was sorted by
+ the total amount of time spent in each function and its children.
+
+ Each entry in this table consists of several lines.  The line with the
+ index number at the left hand margin lists the current function.
+ The lines above it list the functions that called this function,
+ and the lines below it list the functions this one called.
+ This line lists:
+     index	A unique number given to each element of the table.
+		Index numbers are sorted numerically.
+		The index number is printed next to every function name so
+		it is easier to look up where the function is in the table.
+
+     % time	This is the percentage of the `total' time that was spent
+		in this function and its children.  Note that due to
+		different viewpoints, functions excluded by options, etc,
+		these numbers will NOT add up to 100%.
+
+     self	This is the total amount of time spent in this function.
+
+     children	This is the total amount of time propagated into this
+		function by its children.
+
+     called	This is the number of times the function was called.
+		If the function called itself recursively, the number
+		only includes non-recursive calls, and is followed by
+		a `+' and the number of recursive calls.
+
+     name	The name of the current function.  The index number is
+		printed after it.  If the function is a member of a
+		cycle, the cycle number is printed between the
+		function's name and the index number.
+
+
+ For the function's parents, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the function into this parent.
+
+     children	This is the amount of time that was propagated from
+		the function's children into this parent.
+
+     called	This is the number of times this parent called the
+		function `/' the total number of times the function
+		was called.  Recursive calls to the function are not
+		included in the number after the `/'.
+
+     name	This is the name of the parent.  The parent's index
+		number is printed after it.  If the parent is a
+		member of a cycle, the cycle number is printed between
+		the name and the index number.
+
+ If the parents of the function cannot be determined, the word
+ `<spontaneous>' is printed in the `name' field, and all the other
+ fields are blank.
+
+ For the function's children, the fields have the following meanings:
+
+     self	This is the amount of time that was propagated directly
+		from the child into the function.
+
+     children	This is the amount of time that was propagated from the
+		child's children to the function.
+
+     called	This is the number of times the function called
+		this child `/' the total number of times the child
+		was called.  Recursive calls by the child are not
+		listed in the number after the `/'.
+
+     name	This is the name of the child.  The child's index
+		number is printed after it.  If the child is a
+		member of a cycle, the cycle number is printed
+		between the name and the index number.
+
+ If there are any cycles (circles) in the call graph, there is an
+ entry for the cycle-as-a-whole.  This entry shows who called the
+ cycle (as parents) and the members of the cycle (as children.)
+ The `+' recursive calls entry shows the number of function calls that
+ were internal to the cycle, and the calls entry for each member shows,
+ for that member, how many times it was called from other members of
+ the cycle.
+
+Copyright (C) 2012-2022 Free Software Foundation, Inc.
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.
+
+Index by function name
+
+  [16] _GLOBAL__sub_I_main (main.cpp) [11] sat_solver::CDCL::learn(sat_solver::Clause*) [21] sat_solver::Solver::constructClauseSet()
+  [17] sat_solver::DynamicBitset::isPowerOfTwo() [2] sat_solver::CDCL::solve() [13] std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<sat_solver::Clause*, false>*, unsigned long)
+  [33] sat_solver::DynamicBitset::all() [5] sat_solver::CDCL::decide() [14] std::_Hashtable<sat_solver::Clause*, sat_solver::Clause*, std::allocator<sat_solver::Clause*>, std::__detail::_Identity, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&)
+  [29] sat_solver::DynamicBitset::set(unsigned long) [8] sat_solver::CDCL::backjump(sat_solver::Clause&) [35] std::pair<std::__detail::_Node_iterator<std::pair<sat_solver::Clause* const, std::pair<int, int> >, false, false>, bool> std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_emplace<std::pair<sat_solver::Clause* const, std::pair<int, int> > >(std::integral_constant<bool, true>, std::pair<sat_solver::Clause* const, std::pair<int, int> >&&)
+   [6] sat_solver::DynamicBitset::test(unsigned long) [20] sat_solver::CDCL::CDCL(long long) [40] std::_Hashtable<sat_solver::Clause*, std::pair<sat_solver::Clause* const, std::pair<int, int> >, std::allocator<std::pair<sat_solver::Clause* const, std::pair<int, int> > >, std::__detail::_Select1st, std::equal_to<sat_solver::Clause*>, std::hash<sat_solver::Clause*>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash(unsigned long, unsigned long const&)
+  [28] sat_solver::DynamicBitset::reset(unsigned long) [7] sat_solver::Clause::polarityOf(unsigned long) [32] std::_Hashtable<unsigned int, unsigned int, std::allocator<unsigned int>, std::__detail::_Identity, std::equal_to<unsigned int>, std::hash<unsigned int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_rehash(unsigned long, unsigned long const&)
+  [31] sat_solver::DynamicBitset::DynamicBitset(unsigned long) [39] sat_solver::Clause::isTautology() [36] std::_Deque_base<unsigned int, std::allocator<unsigned int> >::_M_initialize_map(unsigned long)
+  [37] sat_solver::DynamicBitset::~DynamicBitset() [30] sat_solver::Clause::variableInClause(unsigned long) [42] std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> >::_M_default_append(unsigned long)
+  [15] sat_solver::CDCL::setVariable(unsigned int, bool, bool, sat_solver::Clause*) [12] sat_solver::Clause::getPresentVariables() [41] void std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> >::_M_realloc_insert<sat_solver::Clause* const&>(__gnu_cxx::__normal_iterator<sat_solver::Clause**, std::vector<sat_solver::Clause*, std::allocator<sat_solver::Clause*> > >, sat_solver::Clause* const&)
+   [4] sat_solver::CDCL::unitPropagate(sat_solver::Clause&, unsigned int, bool) [34] sat_solver::Clause::isUnit() [10] std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int>(int&&)
+   [9] sat_solver::CDCL::analyseConflict(sat_solver::Clause&, std::set<int, std::less<int>, std::allocator<int> >*, int*) [19] sat_solver::Clause::Clause(unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&) [38] __gnu_cxx::__enable_if<std::__is_random_access_iter<unsigned int*, std::iterator_traits<unsigned int*>::iterator_category>::__value, std::_Deque_iterator<unsigned int, unsigned int&, unsigned int*> >::__type std::__copy_move_a1<false, unsigned int*, unsigned int>(unsigned int*, unsigned int*, std::_Deque_iterator<unsigned int, unsigned int&, unsigned int*>)
+   [3] sat_solver::CDCL::processPropagationQueue() [18] sat_solver::Clause::Clause(unsigned long, std::set<int, std::less<int>, std::allocator<int> >)
