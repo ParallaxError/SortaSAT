@@ -44,6 +44,9 @@ namespace sat_solver
         // Used in CDCL to iterate over reason clauses
         std::vector<unsigned int> toVector();
         std::unordered_set<unsigned int>& getPresentVariables();
+
+        void lock();
+        void unlock();
     private:
         // Implementation: Two bitsets representing polarity of variables in the clause, and which variables are present
         DynamicBitset polarities;
@@ -53,6 +56,8 @@ namespace sat_solver
 
         // Because sometimes we get lucky
         bool tautological;
+        // Used for clause removal, locked clauses have caused a decision to be made
+        bool locked;
     };
 }
 

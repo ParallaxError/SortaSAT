@@ -63,9 +63,8 @@ namespace sat_solver
             bool polarity = false;
             bool pure = true;
 
-            for (unsigned int clauseIndex = 0; clauseIndex < numClauses; clauseIndex++)
+            for (Clause* clause : clauseSet)
             {
-                Clause* clause = clauseSet[clauseIndex];
                 if (!clause->variableInClause(variableIndex)) continue;
 
                 if (!foundInstance)
@@ -197,9 +196,9 @@ namespace sat_solver
             {
                 clauseSetNoChanges = true;
 
-                for (unsigned int clauseIndex = 0; clauseIndex < numClauses; clauseIndex++)
+                for (Clause* p_clause : clauseSet)
                 {
-                    Clause& clause = *clauseSet[clauseIndex];
+                    Clause& clause = *p_clause;
                     if (unitPropagate(clause)) { clauseSetNoChanges = false; break; }
                     if (backtrack(clause)) { clauseSetNoChanges = false; break; }
                     if (fail(clause)) return UNSATISFIABLE; // Clause set is guaranteed unsatisfiable if this is true

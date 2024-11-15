@@ -7,7 +7,7 @@
 
 #include "../clause.h"
 #include <cstdlib>
-#include <vector>
+#include <unordered_set>
 
 namespace sat_solver
 {
@@ -36,7 +36,7 @@ namespace sat_solver
     protected:
         size_t numClauses;
         size_t numVariables;
-        std::vector<Clause*> clauseSet;
+        std::unordered_set<Clause*> clauseSet;
     };
 }
 

@@ -35,13 +35,11 @@ namespace sat_solver
                 numVariables = std::stoi(variablesString);
                 numClauses = std::stoi(line);
 
-                // Create clause set, array of Clause*
-                clauseSet.resize(numClauses);
                 continue;
             }
 
             // Problem line: Create clause from line
-            clauseSet[clauseCounter] = new Clause(numVariables, line);
+            clauseSet.insert(new Clause(numVariables, line));
             clauseCounter++;
         }
 
@@ -49,9 +47,10 @@ namespace sat_solver
         if (clauseCounter != numClauses) throw std::invalid_argument("Number of clauses defined in DIMACS problem does not match problem specification");
 
         // Universal optimisation: Tautology elimination. If a clause is a tautology, just remove it from the clause set
-        for (int i = numClauses - 1; i >= 0; i--)
+        for (auto it = clauseSet.begin(); it != clauseSet.end(); )
         {
-            if (clauseSet[i]->isTautology()) clauseSet.erase(clauseSet.begin() + i);
+            if ((*it)->isTautology()) it = clauseSet.erase(it);
+            else ++it;
         }
         numClauses = clauseSet.size();
     }
@@ -60,9 +59,9 @@ namespace sat_solver
     void Solver::printClauseSet()
     {
         std::cout << numVariables << " variables, " << numClauses << " clauses" << std::endl;
-        for (size_t i = 0; i < numClauses; i++)
+        for (Clause* clause : clauseSet)
         {
-            std::cout << *clauseSet[i] << std::endl;
+            std::cout << *clause << std::endl;
         }
     }
 

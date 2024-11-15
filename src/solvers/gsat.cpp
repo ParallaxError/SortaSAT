@@ -35,9 +35,9 @@ namespace sat_solver
             {
                 // Check if it works!
                 bool satisfies = true;
-                for (unsigned int clauseIndex = 0; clauseIndex < numClauses; clauseIndex++) 
+                for (Clause* clause : clauseSet) 
                 {
-                    if (!clauseSet[clauseIndex]->satisfiedBy(interpretation)) satisfies = false;
+                    if (!clause->satisfiedBy(interpretation)) satisfies = false;
                 }
 
                 if (satisfies)
@@ -61,7 +61,7 @@ namespace sat_solver
                         // Count how many clauses are satisfied
                         interpretation.flip(k);
                         int count = 0;
-                        for (unsigned int l = 0; l < numClauses; l++) if (clauseSet[l]->satisfiedBy(interpretation)) count++;
+                        for (Clause* clause : clauseSet) if (clause->satisfiedBy(interpretation)) count++;
 
                         if (count > maxSatisfiedCount) 
                         {
@@ -91,12 +91,12 @@ namespace sat_solver
                     unsigned int unsatisfiedClausesCount = 0;
                     Clause* unsatisfiedClause;
 
-                    for (unsigned int k = 0; k < numClauses; k++)
+                    for (Clause* clause : clauseSet)
                     {
-                        if (!clauseSet[k]->satisfiedBy(interpretation))
+                        if (!clause->satisfiedBy(interpretation))
                         {
                             unsatisfiedClausesCount++;
-                            if (dis(gen) < (1.0 / unsatisfiedClausesCount)) unsatisfiedClause = clauseSet[k];
+                            if (dis(gen) < (1.0 / unsatisfiedClausesCount)) unsatisfiedClause = clause;
                         }
                     }
 

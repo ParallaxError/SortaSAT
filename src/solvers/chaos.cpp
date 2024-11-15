@@ -25,9 +25,9 @@ namespace sat_solver
             DynamicBitset interpretation = DynamicBitset(numVariables, seedGen());
             // Check if it works!
             bool satisfies = true;
-            for (unsigned int clauseIndex = 0; clauseIndex < numClauses; clauseIndex++) 
+            for (Clause* clause : clauseSet) 
             {
-                if (!clauseSet[clauseIndex]->satisfiedBy(interpretation)) satisfies = false;
+                if (!clause->satisfiedBy(interpretation)) satisfies = false;
             }
 
             if (!satisfies) continue;

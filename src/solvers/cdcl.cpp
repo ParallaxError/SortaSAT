@@ -169,6 +169,7 @@ namespace sat_solver
 
     bool CDCL::pureLiteral()
     {
+        /*
         for (unsigned int variableIndex = 0; variableIndex < numVariables; variableIndex++)
         {
             // If defined in M don't care
@@ -213,6 +214,7 @@ namespace sat_solver
         }
 
         return false;
+                    */
     }
 
     // Updates the decision level after choosing a variable
@@ -279,7 +281,7 @@ namespace sat_solver
 #ifdef DEBUG
         std::cout << "Learning " << clause << std::endl;
 #endif
-        clauseSet.push_back(clause);
+        clauseSet.insert(clause);
         numClauses++;
 
         // Watch two literals in this new clause
@@ -461,9 +463,9 @@ namespace sat_solver
     Solution CDCL::solve()
     {
         // Setup watched literals. Just choose the first two literals in the clause, fine for now
-        for (unsigned int clauseIndex = 0; clauseIndex < numClauses; clauseIndex++)
+        for (Clause* p_clause : clauseSet)
         {
-            Clause& clause = *clauseSet[clauseIndex];
+            Clause& clause = *p_clause;
 
             // Immediately propagate unit clauses
             if (clause.isUnit())
@@ -547,13 +549,7 @@ namespace sat_solver
                     printInterpretation(p_assignment->assignments);
                     std::cout << std::endl;
 
-                    for (unsigned int clauseIndex = 0; clauseIndex < numClauses; clauseIndex++)
-                    {
-                        Clause& clause = *clauseSet[clauseIndex];
-                        if (!clause.satisfiedBy(p_assignment->assignments)) std::cout << clause << std::endl;
-                    }
-
-                    return SATISFIABLE; 
+                    return SATISFIABLE;
                 }
             }
             else
