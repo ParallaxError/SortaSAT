@@ -25,6 +25,7 @@ namespace sat_solver
     {
     public:
         CDCL(long long int seed, double bumpAmount, double decayFactor);
+        ~CDCL();
 
         Solution solve() override;
     private:
@@ -53,6 +54,9 @@ namespace sat_solver
         std::vector< double >* p_activities;
         double bumpAmount;
         double decayFactor;
+
+        // https://univ-artois.hal.science/hal-03299473/file/preprint.pdf
+        std::unordered_map< Clause*, int >* p_lbdValues;
 
         // Set/reset a variable in the assignment, and accordingly unit propagate if needed
         bool setVariable(unsigned int index, bool polarity, bool decision, Clause* reason);

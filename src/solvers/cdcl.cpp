@@ -18,14 +18,30 @@ namespace sat_solver
 
         constructClauseSet();
         p_activities = new std::vector< double >(numVariables, 0.0);
+
         p_assignment = new Assignment(numVariables);
         p_reasons = new std::vector<Reason>(numVariables);
         p_propagationQueue = new std::queue<int>();
         p_watchedLiterals = new std::unordered_map< Clause*, std::pair<int, int> >();
+
         p_positiveWatchList = new std::vector< std::unordered_set<Clause*> >(numVariables);
         p_negativeWatchList = new std::vector< std::unordered_set<Clause*> >(numVariables);
+
+        p_lbdValues = new std::unordered_map< Clause*, int >();
+
         decisionLevel = 0;
         failState = false;
+    }
+
+    CDCL::~CDCL()
+    {
+        delete p_activities;
+        delete p_assignment;
+        delete p_reasons;
+        delete p_propagationQueue;
+        delete p_watchedLiterals;
+        delete p_positiveWatchList;
+        delete p_negativeWatchList;
     }
 
     // Sets a variable and adds it to the propagation queue for later
@@ -208,10 +224,13 @@ namespace sat_solver
         double maxActivity = -1.0;
         for (unsigned int i = 0; i < numVariables; i++)
         {
-            if (!p_assignment->definedInAssignment.test(i) && (p_activities->at(i) > maxActivity)) 
+            if (!p_assignment->definedInAssignment.test(i)) 
             {
-                maxActivity = p_activities->at(i);
-                decision = i;
+                if (p_activities->at(i) > maxActivity)
+                {
+                    maxActivity = p_activities->at(i);
+                    decision = i;
+                }
             }
         }
 
@@ -243,15 +262,25 @@ namespace sat_solver
     // Add a learnt clause to the clause set
     void CDCL::learn(Clause* clause)
     {
+        // Get the Literal Block Distance value of the clause; the number of different decision levels in the clause and bump activities
+        std::unordered_set<unsigned int> uniqueLevels;
+        for (unsigned int variableIndex : clause->getPresentVariables())
+        {
+            p_activities->at(variableIndex) += bumpAmount;
+            uniqueLevels.insert(p_reasons->at(variableIndex).decisionLevel);
+        }
+
+        // Don't add clauses where LBD is greater than 8, they are likely useless
+        if (uniqueLevels.size() > 8) return;
+
+        // Insert LBD
+        p_lbdValues->insert({ clause, uniqueLevels.size() });
+
 #ifdef DEBUG
         std::cout << "Learning " << clause << std::endl;
 #endif
         clauseSet.push_back(clause);
         numClauses++;
-
-        // Bump variables
-        for (unsigned int variableIndex : clause->getPresentVariables())
-            p_activities->at(variableIndex) += bumpAmount;
 
         // Watch two literals in this new clause
         if (clause->isUnit())
@@ -502,7 +531,7 @@ namespace sat_solver
                 // Increase the restart interval as dictated by the luby sequence
                 restart();
                 lubyIndex++;
-                restartInterval = 100 * luby(lubyIndex);
+                restartInterval = 1 * luby(lubyIndex);
                 conflicts = 0;
             }
 
@@ -524,7 +553,6 @@ namespace sat_solver
                         if (!clause.satisfiedBy(p_assignment->assignments)) std::cout << clause << std::endl;
                     }
 
-
                     return SATISFIABLE; 
                 }
             }
@@ -532,7 +560,7 @@ namespace sat_solver
             {
                 conflicts++;
                 // Attempt a backjump, and return unsatisfiable if it returns false
-                if (!backjump(*p_conflictClause)) return UNSATISFIABLE;
+                if (!backjump(*p_conflictClause)) { std::cout << numClauses << std::endl; return UNSATISFIABLE; }
                 // Decay variable activities
                 for (double& activity : *p_activities)
                     activity *= decayFactor;
