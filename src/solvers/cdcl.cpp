@@ -71,6 +71,7 @@ namespace sat_solver
         {
             p_assignment->annotations.reset(index);
             p_reasons->at(index).p_clause = reason;
+            reason->lock();
         }
 
         p_reasons->at(index).decisionLevel = decisionLevel;
@@ -337,6 +338,7 @@ namespace sat_solver
             p_assignment->assignments.reset(index);
 
             p_reasons->at(index).decisionLevel = 0;
+            if (p_reasons->at(index).p_clause) p_reasons->at(index).p_clause->unlock();
             p_reasons->at(index).p_clause = nullptr;
         }
 
@@ -423,6 +425,7 @@ namespace sat_solver
             p_assignment->assignments.reset(index);
 
             p_reasons->at(index).decisionLevel = 0;
+            if (p_reasons->at(index).p_clause) p_reasons->at(index).p_clause->unlock();
             p_reasons->at(index).p_clause = nullptr;
         }
 
@@ -560,6 +563,46 @@ namespace sat_solver
                 // Decay variable activities
                 for (double& activity : *p_activities)
                     activity *= decayFactor;
+
+                // Delete all conflict clauses with a high LBD every n conflicts
+                if (conflicts % 370 == 0)
+                {
+                    for (auto it = p_lbdValues->cbegin(); it != p_lbdValues->cend(); )
+                    {
+                        // Don't erase locked clauses
+                        if (!it->first->isLocked())
+                        {
+                            // Erase all Luby > 2. TODO: Magic number
+                            if (it->second > 2)
+                            {
+                                // Delete clause from all relevant structures
+                                for (auto& watchers : *p_positiveWatchList)
+                                    watchers.erase(it->first);
+                                for (auto& watchers : *p_negativeWatchList)
+                                    watchers.erase(it->first);
+
+                                // Delete from watched literals list
+                                p_watchedLiterals->erase(it->first);
+
+                                // Delete from clause set
+                                clauseSet.erase(it->first);
+                                numClauses--;
+                                delete it->first;
+
+                                // Finally remove from LBD map
+                                it = p_lbdValues->erase(it);
+                            }
+                            else
+                            {
+                                it++;
+                            }
+                        }
+                        else
+                        {
+                            it++;
+                        }
+                    }
+                }
             }
         }
     }

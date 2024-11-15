@@ -47,6 +47,7 @@ namespace sat_solver
 
         void lock();
         void unlock();
+        bool isLocked();
     private:
         // Implementation: Two bitsets representing polarity of variables in the clause, and which variables are present
         DynamicBitset polarities;

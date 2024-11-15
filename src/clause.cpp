@@ -14,6 +14,7 @@ namespace sat_solver
     {
         // Not a tautology by default
         tautological = false;
+        locked = true;
         // Iterate over clauseString which is in DIMACS format. Copy characters until a space is encountered
         // When space found, add clause and its polarity to the bitsets. Terminate if 0 is encountered
         std::string buf;
@@ -59,6 +60,7 @@ namespace sat_solver
         presentVariables(numVariables)
     {
         tautological = false;
+        locked = false;
         for (int variable : variableSet)
         {
             presentVariables.set(abs(variable) - 1);
@@ -181,5 +183,20 @@ namespace sat_solver
     std::unordered_set<unsigned int>& Clause::getPresentVariables()
     {
         return presentVariableSet;
+    }
+
+    void Clause::lock()
+    {
+        locked = true;
+    }
+
+    void Clause::unlock()
+    {
+        locked = false;
+    }
+
+    bool Clause::isLocked()
+    {
+        return locked;
     }
 }
