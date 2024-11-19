@@ -133,7 +133,7 @@ namespace sat_solver
         for (unsigned int j : clause.getPresentVariables())
         {
             if (j == index || j == otherWatchedLiteralIndex) continue;
-            if (((!p_assignment->definedInAssignment.test(j)) || (p_assignment->assignments.test(j) == clause.polarityOf(j)))) // Potential alternative is either undefined or true in the clause
+            if (!p_assignment->definedInAssignment.test(j)) // Potential alternative is undefined in the clause
             {
                 alternativeLiteralFound = true;
                 alternativeLiteralIndex = j;
