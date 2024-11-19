@@ -35,6 +35,7 @@ namespace sat_solver
 
     CDCL::~CDCL()
     {
+        // Just delete all allocated members that are pointers
         delete p_activities;
         delete p_assignment;
         delete p_reasons;
@@ -84,6 +85,7 @@ namespace sat_solver
     // Return conflict clause if conflict occurs, nullptr otherwise
     Clause* CDCL::processPropagationQueue()
     {
+
         // Keep popping elements and processing them with unitPropagate until we encounter a conflict or reach the end
         while (p_propagationQueue->size())
         {
@@ -96,7 +98,7 @@ namespace sat_solver
             {
                 // Attempt propagation: Report if we have a conflict
                 unsigned int index = (literal > 0) ? literal - 1 : -literal - 1;
-                if (!unitPropagate(*p_clause, index, literal > 0))
+                if (!unitPropagate(*p_clause, index))
                 {
                     // Conflict found: Empty the queue and return this as the conflict clause
                     while(!p_propagationQueue->empty()) p_propagationQueue->pop();
@@ -109,20 +111,21 @@ namespace sat_solver
     }
 
     // Returns true if unit propagation occurs and false otherwise
-    bool CDCL::unitPropagate(Clause& clause, unsigned int index, bool polarity)
+    bool CDCL::unitPropagate(Clause& clause, unsigned int index)
     {
+        // Clause is satisfied
+        if (clause.satisfiedBy(p_assignment->assignments, p_assignment->definedInAssignment)) return true;
+
         // Get the other watched literal, and swap it so the first literal is this one
         unsigned int otherWatchedLiteralIndex;
         unsigned int otherWatchedLiteralPolarity;
 
         std::pair<int, int>& watchedLiterals = p_watchedLiterals->at(&clause);
-        if ((abs(watchedLiterals.first) - 1) != index)
+        if (static_cast<unsigned>(abs(watchedLiterals.first) - 1) != index)
             std::swap(watchedLiterals.first, watchedLiterals.second);
 
         otherWatchedLiteralIndex = abs(watchedLiterals.second) - 1;
         otherWatchedLiteralPolarity = watchedLiterals.second > 0;
-
-        if (clause.polarityOf(otherWatchedLiteralIndex) != otherWatchedLiteralPolarity) return true;
 
         // Attempt to replace the watched literal
         bool alternativeLiteralFound = false;
@@ -170,7 +173,6 @@ namespace sat_solver
 
     bool CDCL::pureLiteral()
     {
-        /*
         for (unsigned int variableIndex = 0; variableIndex < numVariables; variableIndex++)
         {
             // If defined in M don't care
@@ -180,9 +182,8 @@ namespace sat_solver
             bool polarity = false;
             bool pure = true;
 
-            for (unsigned int clauseIndex = 0; clauseIndex < numClauses; clauseIndex++)
+            for (Clause* clause : clauseSet)
             {
-                Clause* clause = clauseSet[clauseIndex];
                 if (!clause->variableInClause(variableIndex)) continue;
 
                 if (!foundInstance)
@@ -215,7 +216,6 @@ namespace sat_solver
         }
 
         return false;
-                    */
     }
 
     // Updates the decision level after choosing a variable
@@ -349,9 +349,9 @@ namespace sat_solver
     unsigned int CDCL::luby(unsigned int i)
     {
         int k = 1;
-        while ((1 << (k - 1)) < i) k++;
-        if (i == (1 << (k - 1))) return 1 << (k - 1);
-        return luby(i - (1 << (k - 2)));
+        while ((1U << (k - 1)) < i) k++;
+        if (i == (1U << (k - 1U))) return 1U << (k - 1U);
+        return luby(i - (1U << (k - 2)));
     }
 
     // https://homepage.cs.uiowa.edu/~tinelli/papers/NieOT-JACM-06.pdf page 8-11 describes the conflict graph and finding the Unique Implication Point
@@ -406,7 +406,6 @@ namespace sat_solver
         if (decisionLevel == 0) return false;
 
         // Find the reason for the the conflict and find how far back to backjump
-        int clauseNumVariables;
         std::set<int> newClauseLiterals;
         int uniqueImplicationPoint;
         unsigned int newDecisionLevel = analyseConflict(clause, &newClauseLiterals, &uniqueImplicationPoint);
@@ -530,16 +529,6 @@ namespace sat_solver
 
         while (true)
         {
-            // Luby restart if needed
-            if (conflicts >= restartInterval)
-            {
-                // Increase the restart interval as dictated by the luby sequence
-                restart();
-                lubyIndex++;
-                restartInterval = 1 * luby(lubyIndex);
-                conflicts = 0;
-            }
-
             Clause* p_conflictClause = processPropagationQueue();
             // If nullptr, we have no conflicts and can either decide or return a model
             if (!p_conflictClause)
@@ -554,12 +543,22 @@ namespace sat_solver
 
                     return SATISFIABLE;
                 }
+
+                // Luby restart if needed
+                if (conflicts >= restartInterval)
+                {
+                    // Increase the restart interval as dictated by the luby sequence
+                    restart();
+                    lubyIndex++;
+                    restartInterval = 1 * luby(lubyIndex);
+                    conflicts = 0;
+                }
             }
             else
             {
                 conflicts++;
                 // Attempt a backjump, and return unsatisfiable if it returns false
-                if (!backjump(*p_conflictClause)) { std::cout << numClauses << std::endl; return UNSATISFIABLE; }
+                if (!backjump(*p_conflictClause)) return UNSATISFIABLE;
                 // Decay variable activities
                 for (double& activity : *p_activities)
                     activity *= decayFactor;

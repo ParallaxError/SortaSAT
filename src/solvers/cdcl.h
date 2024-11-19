@@ -64,7 +64,7 @@ namespace sat_solver
         Clause* processPropagationQueue();
 
         // If assignment doesn't satisfy clause, last literal is undefined in assignment but all other literals are defined then add that literal to the assignment
-        bool unitPropagate(Clause& clause, unsigned int index, bool polarity);
+        bool unitPropagate(Clause& clause, unsigned int index);
         // If a literal only appears in one polarity, add it with that polarity and confirmed to assignment
         bool pureLiteral();
         // Add a random decision literal that is currently defined to the clause

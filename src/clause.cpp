@@ -77,7 +77,7 @@ namespace sat_solver
         // if (tautological) return true;
 
         // Ensure same number of variables
-        if (interpretation.size() != presentVariables.size()) throw std::invalid_argument("Size of interpretation does not match size of clause");
+        // if (interpretation.size() != presentVariables.size()) throw std::invalid_argument("Size of interpretation does not match size of clause");
 
         // To check if the interpretation is a model, we can do three bitwise operations
         // A bitwise xor followed by not: Bits will be high for each variable iff the polarity in interpretation matches the polarity in the clause
@@ -99,7 +99,7 @@ namespace sat_solver
         // if (tautological) return true;
 
         // Ensure same number of variables
-        if (interpretation.size() != presentVariables.size()) throw std::invalid_argument("Size of interpretation does not match size of clause");
+        // if (interpretation.size() != presentVariables.size()) throw std::invalid_argument("Size of interpretation does not match size of clause");
 
         // To check if the interpretation is a model, we can do three bitwise operations
         // A bitwise xor followed by not: Bits will be high for each variable iff the polarity in interpretation matches the polarity in the clause

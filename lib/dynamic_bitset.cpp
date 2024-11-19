@@ -62,7 +62,7 @@ namespace sat_solver
         arraySize = bitSet.arraySize;
 
         // Just need to copy over bits
-        bits = new uint64_t[arraySize]; 
+        bits = new uint64_t[arraySize];
         std::memcpy(bits, bitSet.bits, sizeof(uint64_t) * arraySize);
     }
 
