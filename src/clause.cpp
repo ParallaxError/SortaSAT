@@ -69,16 +69,8 @@ namespace sat_solver
         }
     }
 
-    // A bitset of size n represents an interpretation of n variables by having bits set to high for 1, low for 0 for each variable corresponding to a bit
     bool Clause::satisfiedBy(DynamicBitset& interpretation)
     {
-        // Hope so
-        // TODO: NEGLIGIBLE optimisation, but maybe remove this if I eliminate tautologies from all clause sets
-        // if (tautological) return true;
-
-        // Ensure same number of variables
-        // if (interpretation.size() != presentVariables.size()) throw std::invalid_argument("Size of interpretation does not match size of clause");
-
         // To check if the interpretation is a model, we can do three bitwise operations
         // A bitwise xor followed by not: Bits will be high for each variable iff the polarity in interpretation matches the polarity in the clause
         // Bitwise and with presentVariables leaves only bits that are present in the clause. If any resulting bits are high, it is satisfied
@@ -86,7 +78,6 @@ namespace sat_solver
         DynamicBitset bitSet = DynamicBitset(polarities);
 
         bitSet ^= interpretation;
-        // TODO: Bad practice
         ~bitSet;
         bitSet &= presentVariables;
         return bitSet.any();
@@ -94,13 +85,6 @@ namespace sat_solver
 
     bool Clause::satisfiedBy(DynamicBitset& interpretation, DynamicBitset& mask)
     {
-        // Hope so
-        // TODO: NEGLIGIBLE optimisation, but maybe remove this if I eliminate tautologies from all clause sets
-        // if (tautological) return true;
-
-        // Ensure same number of variables
-        // if (interpretation.size() != presentVariables.size()) throw std::invalid_argument("Size of interpretation does not match size of clause");
-
         // To check if the interpretation is a model, we can do three bitwise operations
         // A bitwise xor followed by not: Bits will be high for each variable iff the polarity in interpretation matches the polarity in the clause
         // Bitwise and with presentVariables leaves only bits that are present in the clause. If any resulting bits are high, it is satisfied
@@ -120,11 +104,6 @@ namespace sat_solver
         return tautological;
     }
 
-    void Clause::flip(size_t pos)
-    {
-        polarities.flip(pos);
-    }
-
     bool Clause::variableInClause(size_t pos)
     {
         return presentVariableSet.find(pos) != presentVariableSet.end();
@@ -141,7 +120,6 @@ namespace sat_solver
         return presentVariables.isPowerOfTwo();
     }
 
-    // Printing clauses for debug in the form e.g. 1 ∨ ¬3 ∨ 5
     std::ostream& operator<<(std::ostream &stream, Clause &v)
     {
         // Represent tautologies by T
@@ -166,18 +144,6 @@ namespace sat_solver
         }
 
         return stream;
-    }
-
-    std::vector<unsigned int> Clause::toVector()
-    {
-        std::vector<unsigned int> vec; 
-        for (unsigned int i = 0; i < presentVariables.size(); i++)
-        {
-            if (presentVariables.test(i))
-                vec.push_back(i);
-        }
-
-        return vec;
     }
 
     std::unordered_set<unsigned int>& Clause::getPresentVariables()

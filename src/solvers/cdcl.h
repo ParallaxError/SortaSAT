@@ -24,16 +24,12 @@ namespace sat_solver
     class CDCL : public Solver
     {
     public:
-        CDCL(long long int seed, double bumpAmount, double decayFactor);
+        CDCL();
         ~CDCL();
 
         Solution solve() override;
     private:
         unsigned int decisionLevel;
-        bool failState; // If this is high... that's unsatisfiable.
-
-        std::mt19937 gen;
-        std::uniform_real_distribution<> dis;
         Assignment* p_assignment;
 
         // To find Unique Implication Points during backjumping, the clause that caused each literals propagation must be remembered in a vector
@@ -52,8 +48,6 @@ namespace sat_solver
 
         // Used for Variable State Independent Decaying Sum
         std::vector< double >* p_activities;
-        double bumpAmount;
-        double decayFactor;
 
         // https://univ-artois.hal.science/hal-03299473/file/preprint.pdf
         std::unordered_map< Clause*, int >* p_lbdValues;
@@ -81,8 +75,6 @@ namespace sat_solver
 
         // Add a given clause, usually a learned backjump clause (lemma) to the clause set
         void learn(Clause* clause);
-        // Forget clauses from the clause set based on heuristics. TODO: Research Bayardo and Schrag 1997, Goldberg and Novikov 2002
-        bool forget();
         // Random restarts: Use a desired heuristic in solve to decide when. Just jumps back to decision level 0
         void restart();
 

@@ -12,6 +12,9 @@ TARGET = sat_solver
 
 all: build
 
+run: build
+	cd sat-eval; time ./g-test hard out-dir ../sat_solver
+
 build: ${OBJS}
 	$(CC) $(CFLAGS) -o ${TARGET} $(OBJS)
 

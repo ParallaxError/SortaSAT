@@ -3,19 +3,26 @@
 //------------------------------
 
 #include "cdcl.h"
+
+#ifdef DEBUG
 #include <iostream>
+#endif
+
 #include <algorithm>
 #include <iterator>
 #include <set>
 
+#define BUMP_AMOUNT 1.0
+#define DECAY_FACTOR 0.94875
+#define LUBY_MULTIPLIER 2100
+#define DELETION_INTERVAL 370
+#define LBD_DELETION_THRESHOLD 2
+#define MAXIMUM_LBD 8
+
 namespace sat_solver
 {
-    CDCL::CDCL(long long int seed, double bumpAmount, double decayFactor) :
-        gen(seed), dis(0.0, 1.0)
+    CDCL::CDCL()
     {
-        this->bumpAmount = bumpAmount;
-        this->decayFactor = decayFactor;
-
         constructClauseSet();
         p_activities = new std::vector< double >(numVariables, 0.0);
 
@@ -30,7 +37,6 @@ namespace sat_solver
         p_lbdValues = new std::unordered_map< Clause*, int >();
 
         decisionLevel = 0;
-        failState = false;
     }
 
     CDCL::~CDCL()
@@ -248,20 +254,6 @@ namespace sat_solver
         return true;
     }
 
-    bool CDCL::fail(Clause& clause)
-    {
-        if (clause.satisfiedBy(p_assignment->assignments, p_assignment->definedInAssignment)) return false;
-
-        for (unsigned int i = 0; i < numVariables; i++)
-        {
-            if (clause.variableInClause(i) && !p_assignment->definedInAssignment.test(i)) return false;
-        }
-
-        if (decisionLevel != 0) return false;
-        std::cout << "Applying rule FailState" << std::endl;
-        return true;
-    }
-
     // Add a learnt clause to the clause set
     void CDCL::learn(Clause* clause)
     {
@@ -269,12 +261,12 @@ namespace sat_solver
         std::unordered_set<unsigned int> uniqueLevels;
         for (unsigned int variableIndex : clause->getPresentVariables())
         {
-            p_activities->at(variableIndex) += bumpAmount;
+            p_activities->at(variableIndex) += BUMP_AMOUNT;
             uniqueLevels.insert(p_reasons->at(variableIndex).decisionLevel);
         }
 
-        // Don't add clauses where LBD is greater than 8, they are likely useless
-        if (uniqueLevels.size() > 8) return;
+        // Don't add clauses where LBD is greater than a decided maximum, they are likely useless
+        if (uniqueLevels.size() > MAXIMUM_LBD) return;
 
         // Insert LBD
         p_lbdValues->insert({ clause, uniqueLevels.size() });
@@ -524,7 +516,7 @@ namespace sat_solver
         // Keep applying rules until we have no conflicts and have assigned all literals
         // Trying out luby restarts
         unsigned int conflicts = 0;
-        unsigned int restartInterval = 1;
+        unsigned int restartInterval = LUBY_MULTIPLIER;
         unsigned int lubyIndex = 1;
 
         while (true)
@@ -537,9 +529,11 @@ namespace sat_solver
                 if (!decide())
                 {
                     // Satisfiable!
+#ifdef SHOW_MODEL
                     std::cout << "Model found! ";
                     printInterpretation(p_assignment->assignments);
                     std::cout << std::endl;
+#endif
 
                     return SATISFIABLE;
                 }
@@ -550,7 +544,7 @@ namespace sat_solver
                     // Increase the restart interval as dictated by the luby sequence
                     restart();
                     lubyIndex++;
-                    restartInterval = 1 * luby(lubyIndex);
+                    restartInterval = LUBY_MULTIPLIER * luby(lubyIndex);
                     conflicts = 0;
                 }
             }
@@ -561,10 +555,10 @@ namespace sat_solver
                 if (!backjump(*p_conflictClause)) return UNSATISFIABLE;
                 // Decay variable activities
                 for (double& activity : *p_activities)
-                    activity *= decayFactor;
+                    activity *= DECAY_FACTOR;
 
                 // Delete all conflict clauses with a high LBD every n conflicts
-                if (conflicts % 370 == 0)
+                if (conflicts % DELETION_INTERVAL == 0)
                 {
                     for (auto it = p_lbdValues->cbegin(); it != p_lbdValues->cend(); )
                     {
@@ -572,7 +566,7 @@ namespace sat_solver
                         if (!it->first->isLocked())
                         {
                             // Erase all Luby > 2. TODO: Magic number
-                            if (it->second > 2)
+                            if (it->second > LBD_DELETION_THRESHOLD)
                             {
                                 // Delete clause from all relevant structures
                                 for (auto& watchers : *p_positiveWatchList)
