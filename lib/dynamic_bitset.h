@@ -7,9 +7,11 @@
 
 #include <cstddef>
 #include <ostream>
-#include <stdint.h>
+#include <cstdint>
 #include <random>
 #include <string>
+
+using bitset_container_t = uint_fast64_t;
 
 namespace sat_solver 
 {
@@ -192,7 +194,7 @@ namespace sat_solver
          * @brief A pointer to a contiguous block of memory storing the bitsets fields
          * 
          */
-        uint64_t* bits;
+        bitset_container_t* bits;
     };
 }
 
