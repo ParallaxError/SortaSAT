@@ -61,10 +61,10 @@ namespace sat_solver
      *  - When a variable is involved in a conflict, a set number is added to its score: the "bump" amount. 
      *  - All variables have their scores multiplied by a number under 1 to decrease them after a conflict, the "decay factor"
      * 
-     * - Luby restarts https://www.cs.cmu.edu/~mheule/publications/rapid.pdf
-     *  - Luby restarts are a restart heuristic determined by the Luby sequence: A sequence that follows "1, 1, 2, 1, 1, 2, 4, 1, 1, 2, 4, 8, 1..."
-     *  - This means restarts happen frequently at the start of the search resulting in some early learnt clauses and clause activity
-     *  - However restarts become more and more infrequent, which is good as later on in the search we don't want to restart during a promising run
+     * - Geometric Restarts
+     *  - Geometric restarts are a restart heuristic determined by the geometric sequence 2^n
+     *  - This means restarts happen less and less frequently as the solver goes on, allowing later searches to explore more
+     *  - I also multiply the sequence with a constant value to avoid the restarts being too frequent
      * 
      * - LBD deletion https://univ-artois.hal.science/hal-03299473/file/preprint.pdf
      *  - LBD (Literal Block Distance) is a heuristic defined as the number of different decision levels of the variables in the clause
@@ -234,19 +234,6 @@ namespace sat_solver
          * 
          */
         void restart();
-
-        /**
-         * @brief Calculates a given index of the Luby sequence
-         * 
-         * @details
-         * The luby sequence is
-         *  - 2^{k-1} if i = 2^k - 1
-         *  - luby(i-2^{k-1}+1) otherwise
-         * 
-         * @param i Index of the luby sequence to calculate
-         * @return unsigned int Luby sequence at the given index
-         */
-        unsigned int luby(unsigned int i);
     };
 }
 

@@ -201,7 +201,7 @@ namespace sat_solver
         stream << v.n << "'b";
         // Using bitsets for fast T to binary string, print out the contents
 
-        for (unsigned int i = 0; i < v.arraySize - 1; i++) 
+        for (unsigned int i = 0; i < v.arraySize - 1U; i++) 
         {
             std::string bitString = std::bitset<(8 * sizeof(bitset_container_t))>(v.bits[i]).to_string();
             std::reverse(bitString.begin(), bitString.end());

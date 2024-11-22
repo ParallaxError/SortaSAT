@@ -14,7 +14,7 @@
 
 #define BUMP_AMOUNT 1.0
 #define DECAY_FACTOR 0.94875
-#define LUBY_MULTIPLIER 2100
+#define RESTART_MULTIPLIER 1000
 #define DELETION_INTERVAL 370
 #define LBD_DELETION_THRESHOLD 2
 #define MAXIMUM_LBD 8
@@ -331,14 +331,6 @@ namespace sat_solver
         decisionLevel = 0;
     }
 
-    unsigned int CDCL::luby(unsigned int i)
-    {
-        int k = 1;
-        while ((1U << (k - 1)) < i) k++;
-        if (i == (1U << (k - 1U))) return 1U << (k - 1U);
-        return luby(i - (1U << (k - 2)));
-    }
-
     unsigned int CDCL::analyseConflict(Clause& conflictingClause, std::set<int>* outClauseSet, int* outUniqueImplicationPoint)
     {
         unsigned int counter = 0, level = 0, current;
@@ -508,8 +500,9 @@ namespace sat_solver
         // Keep applying rules until we have no conflicts and have assigned all literals
         // Trying out luby restarts
         unsigned int conflicts = 0;
-        unsigned int restartInterval = LUBY_MULTIPLIER;
-        unsigned int lubyIndex = 1;
+        unsigned int totalConflicts = 0;
+        unsigned int restartInterval = RESTART_MULTIPLIER;
+        unsigned int restartIndex = 1;
 
         while (true)
         {
@@ -535,14 +528,15 @@ namespace sat_solver
                 {
                     // Increase the restart interval as dictated by the luby sequence
                     restart();
-                    lubyIndex++;
-                    restartInterval = LUBY_MULTIPLIER * luby(lubyIndex);
+                    restartIndex++;
+                    restartInterval = RESTART_MULTIPLIER * (1U << restartIndex);
                     conflicts = 0;
                 }
             }
             else
             {
                 conflicts++;
+                totalConflicts++;
                 // Attempt a backjump, and return unsatisfiable if it returns false
                 if (!backjump(*p_conflictClause)) return UNSATISFIABLE;
                 // Decay variable activities
@@ -550,7 +544,7 @@ namespace sat_solver
                     activity *= DECAY_FACTOR;
 
                 // Delete all conflict clauses with a high LBD every n conflicts
-                if (conflicts % DELETION_INTERVAL == 0)
+                if (totalConflicts % DELETION_INTERVAL == 0)
                 {
                     for (auto it = p_lbdValues->cbegin(); it != p_lbdValues->cend(); )
                     {
