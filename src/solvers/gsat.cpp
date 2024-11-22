@@ -18,8 +18,6 @@ namespace sat_solver
         constructClauseSet();
     }
 
-    // GSAT Algorithm: Start the same as chaos. Generate random interpretations and return them if they satisfy the clause set
-    // If they don't satisfy, try to flip some variables. Either choose the variables that satisfy the most clauses when flipped or a random variable in an unsatisfied clause
     Solution GSAT::solve()
     {
         // Need to generate random uniform numbers in range 0 to 1 for walking
@@ -30,7 +28,8 @@ namespace sat_solver
         for (unsigned int i = 0; i < maxTries; i++)
         {
             //DynamicBitset interpretation = DynamicBitset(numVariables, seedDis(gen));
-            DynamicBitset interpretation = DynamicBitset("100");
+            DynamicBitset interpretation = DynamicBitset(numVariables, seed);
+            seed++;
             for (unsigned int j = 0; j < maxFlips; j++)
             {
                 // Check if it works!
@@ -42,9 +41,11 @@ namespace sat_solver
 
                 if (satisfies)
                 {
+#ifdef SHOW_MODEL
                     std::cout << "Model found in " << i << " tries after " << j << " flips! ";
                     printInterpretation(interpretation);
                     std::cout << std::endl;
+#endif
                     return SATISFIABLE; 
                 }
 
@@ -105,7 +106,7 @@ namespace sat_solver
                     do
                     {
                         variableToFlip = numVariables * dis(gen);
-                        if (variableToFlip == numVariables) variableToFlip = numVariables--;
+                        if (variableToFlip == numVariables) variableToFlip = numVariables - 1;
                     } while (!unsatisfiedClause->variableInClause(variableToFlip));
 
                     interpretation.flip(variableToFlip);

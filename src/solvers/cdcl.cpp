@@ -51,8 +51,6 @@ namespace sat_solver
         delete p_negativeWatchList;
     }
 
-    // Sets a variable and adds it to the propagation queue for later
-    // Return true if a conflict wasn't encountered, and false otherwise
     bool CDCL::setVariable(unsigned int index, bool polarity, bool decision, Clause* reason)
     {
         // If already defined in assigment, this assignment may be conflicting with the preexisting one. Return false if so
@@ -88,7 +86,6 @@ namespace sat_solver
         return true;
     }
 
-    // Return conflict clause if conflict occurs, nullptr otherwise
     Clause* CDCL::processPropagationQueue()
     {
 
@@ -99,8 +96,8 @@ namespace sat_solver
             p_propagationQueue->pop();
 
             // Make a copy of the watchers set for this literal and iterate over it
-            std::unordered_set<Clause*>& copy = (literal > 0) ? p_negativeWatchList->at(literal - 1) : p_positiveWatchList->at(-literal - 1);
-            for (Clause* p_clause : copy)
+            std::unordered_set<Clause*>& watchList = (literal > 0) ? p_negativeWatchList->at(literal - 1) : p_positiveWatchList->at(-literal - 1);
+            for (Clause* p_clause : watchList)
             {
                 // Attempt propagation: Report if we have a conflict
                 unsigned int index = (literal > 0) ? literal - 1 : -literal - 1;
@@ -116,7 +113,6 @@ namespace sat_solver
         return nullptr;
     }
 
-    // Returns true if unit propagation occurs and false otherwise
     bool CDCL::unitPropagate(Clause& clause, unsigned int index)
     {
         // Clause is satisfied
@@ -224,7 +220,6 @@ namespace sat_solver
         return false;
     }
 
-    // Updates the decision level after choosing a variable
     bool CDCL::decide()
     {   
         if (p_assignment->definedInAssignment.all()) return false;
@@ -254,7 +249,6 @@ namespace sat_solver
         return true;
     }
 
-    // Add a learnt clause to the clause set
     void CDCL::learn(Clause* clause)
     {
         // Get the Literal Block Distance value of the clause; the number of different decision levels in the clause and bump activities
@@ -315,7 +309,6 @@ namespace sat_solver
             }
     }
 
-    // Return to decision level 0
     void CDCL::restart()
     {
         while (!p_assignment->assignmentOrder.empty()) 
@@ -346,7 +339,6 @@ namespace sat_solver
         return luby(i - (1U << (k - 2)));
     }
 
-    // https://homepage.cs.uiowa.edu/~tinelli/papers/NieOT-JACM-06.pdf page 8-11 describes the conflict graph and finding the Unique Implication Point
     unsigned int CDCL::analyseConflict(Clause& conflictingClause, std::set<int>* outClauseSet, int* outUniqueImplicationPoint)
     {
         unsigned int counter = 0, level = 0, current;

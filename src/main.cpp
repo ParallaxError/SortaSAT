@@ -1,17 +1,11 @@
 #include <iostream>
-#include <string>
-#include "clause.h"
 #include "solvers/cdcl.h"
-//#include <windows.h>
 
 using namespace sat_solver;
 
-int main() {
-    // For printing
-    //SetConsoleOutputCP(CP_UTF8); 
-
+int main() 
+{
     CDCL mySolver;
-    //mySolver.printClauseSet();
     Solution result = mySolver.solve();
 
     if (result == UNSATISFIABLE) std::cout << "UNSATISFIABLE" << std::endl;

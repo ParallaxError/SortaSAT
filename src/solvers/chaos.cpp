@@ -33,9 +33,11 @@ namespace sat_solver
             if (!satisfies) continue;
 
             // WOW, really?
+#ifdef SHOW_MODEL
             std::cout << "Model found in " << i << " tries! ";
             printInterpretation(interpretation);
             std::cout << std::endl;
+#endif
             return SATISFIABLE;
         }
         return UNKNOWN;
