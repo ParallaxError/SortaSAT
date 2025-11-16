@@ -17,8 +17,8 @@ namespace sat_solver
     DynamicBitset::DynamicBitset(size_t numBits) 
     {
         n = numBits;
-        // Allocate n / 64 uint64_ts to encode the bitset
-        arraySize = (numBits + (8 * sizeof(bitset_container_t) - 1)) / (8 * sizeof(bitset_container_t)); // >> 6 equivalent to division by 64
+        // Allocate n / (sizeof(bitset_container_t) * 8) to encode the bitset
+        arraySize = (numBits + (8 * sizeof(bitset_container_t) - 1)) / (8 * sizeof(bitset_container_t));
         bits = new bitset_container_t[arraySize](); // Brackets on new zeroes memory... interesting
     }
 

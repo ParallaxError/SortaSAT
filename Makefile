@@ -12,10 +12,6 @@ TARGET = sat_solver
 
 all: build
 
-run: build
-	rm -rf ./bin
-	cd sat-eval; time ./g-test simple out-dir ../sat_solver
-
 build: ${OBJS}
 	$(CC) $(CFLAGS) -o ${TARGET} $(OBJS)
 

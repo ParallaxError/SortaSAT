@@ -2,7 +2,7 @@
 #define SAT_SOLVER_CDCL_H_
 
 //------------------------------
-//- classical_dpll.h
+//- cdcl.h
 //------------------------------
 
 #include "../clause.h"

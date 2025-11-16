@@ -1,3 +1,8 @@
 .vscode/*
 sat-eval/*
 FlameGraph/*
+bin/*
+small_out/*
+medium_out/*
+hard_out/*
+sat_solver
