@@ -8,15 +8,24 @@
 #include <iostream>
 #endif
 
+#define SHOW_MODEL
+#include <iostream>
+
 #include <algorithm>
 #include <iterator>
 #include <set>
 
+// The amount a variable's activity is increased when involved in a learnt clause (VSIDS) 
 #define BUMP_AMOUNT 1.0
+// Amount each variable's activity is multiplied to decay after a conflict occurs
 #define DECAY_FACTOR 0.94875
+// Multiplier to multiply with 2^n to space out geometric restarts more
 #define RESTART_MULTIPLIER 1000
+// How many conflicts between clause deletions
 #define DELETION_INTERVAL 370
+// The maximum LBD a clause can have to not be deleted, anything over is deleted when the deletion interval is reached
 #define LBD_DELETION_THRESHOLD 2
+// The maximum LBD a clause can have to be learnt: Anything over is immediately discarded
 #define MAXIMUM_LBD 8
 
 namespace sat_solver
@@ -498,7 +507,6 @@ namespace sat_solver
         //while (pureLiteral());
 
         // Keep applying rules until we have no conflicts and have assigned all literals
-        // Trying out luby restarts
         unsigned int conflicts = 0;
         unsigned int totalConflicts = 0;
         unsigned int restartInterval = RESTART_MULTIPLIER;
@@ -523,10 +531,10 @@ namespace sat_solver
                     return SATISFIABLE;
                 }
 
-                // Luby restart if needed
+                // Geometric restart if needed
                 if (conflicts >= restartInterval)
                 {
-                    // Increase the restart interval as dictated by the luby sequence
+                    // Increase the restart interval as dictated by 2^restartIndex
                     restart();
                     restartIndex++;
                     restartInterval = RESTART_MULTIPLIER * (1U << restartIndex);
@@ -551,7 +559,7 @@ namespace sat_solver
                         // Don't erase locked clauses
                         if (!it->first->isLocked())
                         {
-                            // Erase all Luby > 2. TODO: Magic number
+                            // Erase all LBD > a certain threshold
                             if (it->second > LBD_DELETION_THRESHOLD)
                             {
                                 // Delete clause from all relevant structures

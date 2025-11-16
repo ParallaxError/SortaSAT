@@ -15,10 +15,6 @@ using bitset_container_t = uint_fast64_t;
 
 namespace sat_solver 
 {
-    // Implements similar functionality to std::bitset but its size can be defined upon initialisation at runtime
-    // Does not support resizing for this application. Current implementation uses an array of 64 bit uints to store data, wasting at most 63 bits
-    // Usage of 64 bit uints allows architecture specific bitwise operations to be used most efficiently
-
     /**
      * @class DynamicBitset
      * @brief Implements similar functionality to std::bitset but has a runtime defined size. Does not support resizing
